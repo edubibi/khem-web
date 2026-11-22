@@ -156,14 +156,6 @@
             position: relative;
             z-index: 2;
             perspective: 1200px;
-            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), filter 0.8s ease, transform 0.8s ease;
-        }
-
-        body.modal-open .stand-container {
-            opacity: 0.12;
-            filter: blur(10px);
-            transform: scale(0.98);
-            pointer-events: none;
         }
 
         .wooden-rack {
@@ -422,9 +414,8 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(8, 7, 6, 0.88);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
             z-index: 9999;
             display: flex;
             align-items: center;
@@ -432,7 +423,7 @@
             padding: 1.5rem;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: opacity 0.3s ease;
         }
 
         .modal-overlay.active {
@@ -454,15 +445,11 @@
             grid-template-columns: 320px 1fr;
             gap: 2.5rem;
             padding: 2.5rem;
-            opacity: 0;
-            filter: blur(8px);
-            transform: scale(0.96);
-            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), filter 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         .modal-overlay.active .modal-content {
-            opacity: 1;
-            filter: blur(0px);
             transform: scale(1);
         }
 
@@ -1429,18 +1416,14 @@
             document.getElementById('modalAmazonLink').href = amazonLink;
 
             const modal = document.getElementById('bookModal');
-            document.body.classList.add('modal-open');
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
 
         function closeBookModal() {
             const modal = document.getElementById('bookModal');
-            document.body.classList.remove('modal-open');
             modal.classList.remove('active');
-            setTimeout(() => {
-                document.body.style.overflow = '';
-            }, 800);
+            document.body.style.overflow = '';
         }
 
         function closeModalOnBackdrop(e) {
