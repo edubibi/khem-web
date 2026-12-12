@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    KHEM CREATIVE ECOSYSTEM · IDENTIDAD VISUAL DE MUSEO
    Eduardo Ramírez de Cartagena
    ========================================================================== */
@@ -153,6 +153,31 @@ body {
     background: var(--accent-gold);
     color: #000;
 }
+
+.nav-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 9px 8px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+}
+.nav-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--text-bone);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+.nav-toggle:hover { border-color: var(--border-gold); }
+.main-nav { display: block; }
 
 /* --------------------------------------------------------------------------
    HERO CINEMATOGRÁFICO
@@ -328,8 +353,10 @@ body {
 
 .doors-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.8rem;
+    max-width: 1040px;
+    margin: 0 auto;
 }
 
 .door-card {
@@ -523,6 +550,62 @@ body {
     letter-spacing: 1px;
 }
 
+.casa-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--text-stone);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+    transition: var(--transition);
+}
+.casa-back-link:hover {
+    color: var(--accent-gold);
+}
+
+.back-to-doors {
+    position: fixed;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    z-index: 1100;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.75rem 1rem;
+    background: rgba(16, 19, 26, 0.92);
+    border: 1px solid var(--border-gold);
+    color: var(--accent-gold);
+    text-decoration: none;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: var(--transition);
+}
+.back-to-doors:hover {
+    background: var(--accent-gold);
+    color: #000;
+}
+.back-to-doors.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+.back-to-doors-arrow {
+    font-size: 1rem;
+    line-height: 1;
+}
+
 .casa-header-info p {
     color: var(--accent-gold);
     font-size: 0.95rem;
@@ -710,6 +793,46 @@ body {
     line-height: 1.5;
 }
 
+/* Tarjetas expandibles (Casa Vanguardia) */
+.showcase-expandable { cursor: pointer; }
+.showcase-expandable:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
+.showcase-more {
+    margin-top: 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+.showcase-more span { font-size: 1rem; line-height: 1; transition: transform 0.25s ease; }
+.showcase-expandable.open .showcase-more span { transform: rotate(45deg); }
+.showcase-details {
+    display: none;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+}
+.showcase-expandable.open .showcase-details { display: block; }
+.detail-group + .detail-group { margin-top: 1rem; }
+.detail-group-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.55rem;
+}
+.detail-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.detail-list li { font-size: 0.84rem; color: #cbd5e1; line-height: 1.5; }
+.detail-list a { color: var(--text-pure); text-decoration: none; border-bottom: 1px solid rgba(197,160,89,0.35); }
+.detail-list a:hover { color: var(--accent-gold); border-bottom-color: var(--accent-gold); }
+.detail-list span { color: var(--text-stone); }
+.detail-name { color: var(--text-pure) !important; font-weight: 500; }
+.detail-list-muted .detail-name { color: #d6d3d1 !important; }
+
 /* --------------------------------------------------------------------------
    CONTACTO DIRECTO DE AUTOR
    -------------------------------------------------------------------------- */
@@ -763,21 +886,45 @@ body {
     .khem-nav {
         padding: 0 1rem;
         height: 60px;
+        gap: 0.75rem;
     }
     .khem-brand-logo {
         font-size: 1.3rem;
         letter-spacing: 2px;
     }
-    .nav-links {
+    .nav-toggle {
+        display: inline-flex;
+        margin-left: auto;
+    }
+    .main-nav {
         display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: rgba(8, 9, 12, 0.97);
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 1rem 1.2rem 1.2rem;
+        backdrop-filter: blur(16px);
+    }
+    .main-nav.open {
+        display: block;
+    }
+    .main-nav .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .nav-links a {
+        font-size: 0.9rem;
     }
     .nav-action-btn {
         padding: 0.35rem 0.75rem;
         font-size: 0.72rem;
         letter-spacing: 0.5px;
-    }
-
-    /* 2. Hero Móvil */
+        white-space: nowrap;
+    }óvil */
     .khem-hero {
         padding: 5.5rem 1rem 3.5rem 1rem;
         min-height: auto;
@@ -942,3 +1089,33 @@ body {
         padding: 0 1rem;
     }
 }
+
+
+        /* Etiqueta NUEVO LIBRO */
+        .book-card-new .book-wrapper {
+            overflow: hidden;
+            box-shadow:
+                -4px 6px 14px rgba(0, 0, 0, 0.5),
+                0 12px 28px rgba(0, 0, 0, 0.45),
+                0 0 0 1px rgba(217, 56, 30, 0.35);
+        }
+        .book-new-ribbon {
+            position: absolute;
+            right: -46px;
+            bottom: 26px;
+            z-index: 5;
+            background: linear-gradient(135deg, #d9381e 0%, #b52c16 100%);
+            color: #ffffff;
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 0.45rem 3.1rem;
+            transform: rotate(-32deg);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+            border-top: 1px solid rgba(255,255,255,0.28);
+            border-bottom: 1px solid rgba(0,0,0,0.2);
+            white-space: nowrap;
+            pointer-events: none;
+        }

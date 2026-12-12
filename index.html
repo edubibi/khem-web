@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 
 <head>
@@ -7,6 +7,13 @@
     <title>KHEM · Donde el Arte cobra Sentido · Eduardo Ramírez de Cartagena</title>
     <meta name="description"
         content="KHEM es la matriz creativa de autor de Eduardo Ramírez de Cartagena: Sonido, Imagen, Palabra y Vanguardia.">
+    <meta name="theme-color" content="#08090c">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="KHEM · Donde el Arte cobra Sentido">
+    <meta property="og:description" content="Matriz creativa de Eduardo Ramírez de Cartagena: Sonido, Imagen, Palabra y Vanguardia.">
+    <meta property="og:url" content="https://khem.es/">
+    <meta property="og:image" content="https://khem.es/assets/logo%20KHEM%20con%20K%20transp.png">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -665,7 +672,10 @@
             <span class="khem-brand-logo">KHEM</span>
             <span class="khem-seal-erc">ERC</span>
         </a>
-        <nav>
+        <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="main-nav" class="main-nav">
             <ul class="nav-links">
                 <li><a href="#puertas">Las 4 Casas</a></li>
                 <li><a href="#magnitud">Magnitud</a></li>
@@ -743,7 +753,7 @@
                     <div class="door-num">PILAR 03</div>
                     <div class="door-name">La Palabra</div>
                     <div class="door-sub">Ted Balgram / Ensayo & Narrativa</div>
-                    <p class="door-desc">12 libros publicados en Amazon KDP: ficción, filosofía taoísta, IA y narrativa de autor.</p>
+                    <p class="door-desc">13 libros publicados en Amazon KDP: ficción, filosofía taoísta, IA y narrativa de autor.</p>
                 </div>
                 <div class="door-cta">Explorar Literatura <span>➔</span></div>
             </a>
@@ -828,6 +838,7 @@
         <div id="casa-sonido" class="casa-block">
             <div class="casa-header">
                 <div class="casa-header-info">
+                    <a href="#puertas" class="casa-back-link">← Volver a las 4 Casas</a>
                     <h3>01 / La Casa del Sonido</h3>
                     <p>The Research Band · Catálogo Discográfico Oficial (Distribución Global CD Baby)</p>
                 </div>
@@ -838,7 +849,7 @@
             <div class="showcase-grid-5">
                 <div class="showcase-item">
                     <img src="assets/portada_tao.jpg" alt="A Journey of a Thousand Miles Begins with a Single Step"
-                        class="showcase-thumb-album">
+                        class="showcase-thumb-album" loading="lazy">
                     <div class="showcase-info">
                         <span class="showcase-tag">ÁLBUM ESTÁNDAR</span>
                         <div class="showcase-title">《千里之行 始于足下 — Tao》</div>
@@ -848,7 +859,7 @@
 
                 <div class="showcase-item">
                     <img src="assets/portada_cut_the_roll_jazzrock.jpg" alt="Cut the Roll and Jazzrock"
-                        class="showcase-thumb-album">
+                        class="showcase-thumb-album" loading="lazy">
                     <div class="showcase-info">
                         <span class="showcase-tag">ÁLBUM ESTÁNDAR</span>
                         <div class="showcase-title">Cut the Roll and Jazzrock</div>
@@ -857,7 +868,7 @@
                 </div>
 
                 <div class="showcase-item">
-                    <img src="assets/portada_fuga.jpg" alt="Fuga (2026 Versions)" class="showcase-thumb-album">
+                    <img src="assets/portada_fuga.jpg" alt="Fuga (2026 Versions)" class="showcase-thumb-album" loading="lazy">
                     <div class="showcase-info">
                         <span class="showcase-tag">ÁLBUM ESTÁNDAR</span>
                         <div class="showcase-title">Fuga (2026 Versions)</div>
@@ -867,7 +878,7 @@
 
                 <div class="showcase-item">
                     <img src="assets/portada_one_thousand_color_notes.png" alt="One Thousand of Color Notes"
-                        class="showcase-thumb-album">
+                        class="showcase-thumb-album" loading="lazy">
                     <div class="showcase-info">
                         <span class="showcase-tag">ÁLBUM ESTÁNDAR</span>
                         <div class="showcase-title">One Thousand of Color Notes</div>
@@ -876,7 +887,7 @@
                 </div>
 
                 <div class="showcase-item">
-                    <img src="assets/portada_acrobatic_life.jpg" alt="Acrobatic Life" class="showcase-thumb-album">
+                    <img src="assets/portada_acrobatic_life.jpg" alt="Acrobatic Life" class="showcase-thumb-album" loading="lazy">
                     <div class="showcase-info">
                         <span class="showcase-tag">ÁLBUM PRO · JULIO 2018</span>
                         <div class="showcase-title">Acrobatic Life</div>
@@ -900,6 +911,7 @@
         <div id="casa-imagen" class="casa-block">
             <div class="casa-header">
                 <div class="casa-header-info">
+                    <a href="#puertas" class="casa-back-link">← Volver a las 4 Casas</a>
                     <h3>02 / La Casa de la Imagen</h3>
                     <p>Galería Dudeduart · 601 Obras, 61 Familias Estilísticas & 9 Cinemagraphs 4K</p>
                 </div>
@@ -909,7 +921,7 @@
             <div class="showcase-grid-3">
                 <div class="showcase-item">
                     <img src="assets/danza_de_color.jpg" alt="Danza de Color · Colección Magna B2B"
-                        class="showcase-thumb-art">
+                        class="showcase-thumb-art" loading="lazy">
                     <div class="showcase-info">
                         <span class="showcase-tag">COLECCIÓN MAGNA B2B</span>
                         <div class="showcase-title">Gran Formato para Arquitectura</div>
@@ -920,7 +932,7 @@
 
                 <div class="showcase-item">
                     <img src="assets/whale_midj.png" alt="Canto de Ballena · Cinemagraphs 4K"
-                        class="showcase-thumb-art">
+                        class="showcase-thumb-art" loading="lazy">
                     <div class="showcase-info">
                         <span class="showcase-tag">ARTE EN MOVIMIENTO</span>
                         <div class="showcase-title">Cinemagraphs 4K en Bucle</div>
@@ -931,7 +943,7 @@
 
                 <div class="showcase-item">
                     <img src="assets/Portada Generica ARTE.jpg" alt="61 Familias Estilísticas"
-                        class="showcase-thumb-art">
+                        class="showcase-thumb-art" loading="lazy">
                     <div class="showcase-info">
                         <span class="showcase-tag">INVESTIGACIÓN MATÉRICA</span>
                         <div class="showcase-title">61 Familias Estilísticas</div>
@@ -946,8 +958,9 @@
         <div id="casa-palabra" class="casa-block">
             <div class="casa-header">
                 <div class="casa-header-info">
+                    <a href="#puertas" class="casa-back-link">← Volver a las 4 Casas</a>
                     <h3>03 / La Casa de la Palabra</h3>
-                    <p>Ted Balgram & Eduardo Ramírez · 12 Obras Publicadas en Amazon KDP, Ensayo y Narrativa</p>
+                    <p>Ted Balgram & Eduardo Ramírez · 13 Obras Publicadas en Amazon KDP, Ensayo y Narrativa</p>
                 </div>
                 <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
                     <a href="libros/index.html" target="_blank" class="casa-btn-link" style="background: rgba(197, 160, 89, 0.15); border: 1px solid var(--accent-gold); color: #fff;">
@@ -958,7 +971,7 @@
 
             <!-- FILTROS -->
             <div class="filters" style="margin-top: 1rem; margin-bottom: 1.5rem;">
-                <button class="filter-btn active" onclick="filterBooks('all', this)">✨ Todas las Obras (12)</button>
+                <button class="filter-btn active" onclick="filterBooks('all', this)">✨ Todas las Obras (13)</button>
                 <button class="filter-btn" onclick="filterBooks('narrativa', this)">📖 Novela & Filosofía</button>
                 <button class="filter-btn" onclick="filterBooks('ensayo', this)">🧠 Ensayo & Creatividad</button>
                 <button class="filter-btn" onclick="filterBooks('infantil', this)">🦊 Fábulas & Suli</button>
@@ -980,7 +993,7 @@
                 <div class="shelf-books">
                     <div class="book-card" data-category="narrativa" onclick="openBookModal(0)">
                         <div class="book-wrapper">
-                            <img src="assets/covers/01MANDALAS EN LA NIEBLA.png" alt="Mandalas en la Niebla" class="book-cover">
+                            <img src="assets/covers/01MANDALAS EN LA NIEBLA.png" alt="Mandalas en la Niebla" class="book-cover" loading="lazy">
                             <div class="book-shadow"></div>
                         </div>
                         <div class="book-title-tag">
@@ -991,7 +1004,7 @@
                     </div>
                     <div class="book-card" data-category="narrativa" onclick="openBookModal(1)">
                         <div class="book-wrapper">
-                            <img src="assets/covers/03EL SUSURRO DEL ALQUIMISTA.png" alt="El Susurro del Alquimista" class="book-cover">
+                            <img src="assets/covers/03EL SUSURRO DEL ALQUIMISTA.png" alt="El Susurro del Alquimista" class="book-cover" loading="lazy">
                             <div class="book-shadow"></div>
                         </div>
                         <div class="book-title-tag">
@@ -1002,7 +1015,7 @@
                     </div>
                     <div class="book-card" data-category="narrativa" onclick="openBookModal(2)">
                         <div class="book-wrapper">
-                            <img src="assets/covers/08LOS CUATRO ALIENTOS.png" alt="Los Cuatro Alientos" class="book-cover">
+                            <img src="assets/covers/08LOS CUATRO ALIENTOS.png" alt="Los Cuatro Alientos" class="book-cover" loading="lazy">
                             <div class="book-shadow"></div>
                         </div>
                         <div class="book-title-tag">
@@ -1013,11 +1026,23 @@
                     </div>
                     <div class="book-card" data-category="narrativa" onclick="openBookModal(3)">
                         <div class="book-wrapper">
-                            <img src="assets/covers/09SEMILLAS EN LIBERTAD.png" alt="Semillas en Libertad" class="book-cover">
+                            <img src="assets/covers/09SEMILLAS EN LIBERTAD.png" alt="Semillas en Libertad" class="book-cover" loading="lazy">
                             <div class="book-shadow"></div>
                         </div>
                         <div class="book-title-tag">
                             <h3>Semillas en Libertad</h3>
+                            <span class="author-sub">Ted Balgram</span>
+                            <div><span class="book-badge-click">📖 Ver libro</span></div>
+                        </div>
+                    </div>
+                    <div class="book-card book-card-new" data-category="narrativa" onclick="openBookModal(12)">
+                        <div class="book-wrapper">
+                            <span class="book-new-ribbon">Nuevo libro</span>
+                            <img src="assets/covers/13DONDE EL AGUA SE QUEDA QUIETA.jpg" alt="Donde el Agua se Queda Quieta" class="book-cover" loading="lazy">
+                            <div class="book-shadow"></div>
+                        </div>
+                        <div class="book-title-tag">
+                            <h3>Donde el Agua se Queda Quieta</h3>
                             <span class="author-sub">Ted Balgram</span>
                             <div><span class="book-badge-click">📖 Ver libro</span></div>
                         </div>
@@ -1034,7 +1059,7 @@
                 <div class="shelf-books">
                     <div class="book-card" data-category="ensayo" onclick="openBookModal(4)">
                         <div class="book-wrapper">
-                            <img src="assets/covers/04LA IA NO TIENE EDAD.png" alt="La IA No Tiene Edad" class="book-cover">
+                            <img src="assets/covers/04LA IA NO TIENE EDAD.png" alt="La IA No Tiene Edad" class="book-cover" loading="lazy">
                             <div class="book-shadow"></div>
                         </div>
                         <div class="book-title-tag">
@@ -1045,7 +1070,7 @@
                     </div>
                     <div class="book-card" data-category="ensayo" onclick="openBookModal(5)">
                         <div class="book-wrapper">
-                            <img src="assets/covers/05LA MANIPULACIÓN.png" alt="La Manipulación" class="book-cover">
+                            <img src="assets/covers/05LA MANIPULACIÓN.png" alt="La Manipulación" class="book-cover" loading="lazy">
                             <div class="book-shadow"></div>
                         </div>
                         <div class="book-title-tag">
@@ -1056,7 +1081,7 @@
                     </div>
                     <div class="book-card" data-category="ensayo" onclick="openBookModal(6)">
                         <div class="book-wrapper">
-                            <img src="assets/covers/10MÉTODO DE DIRECCIÓN CREATIVA.png" alt="Método de Dirección Creativa" class="book-cover">
+                            <img src="assets/covers/10MÉTODO DE DIRECCIÓN CREATIVA.png" alt="Método de Dirección Creativa" class="book-cover" loading="lazy">
                             <div class="book-shadow"></div>
                         </div>
                         <div class="book-title-tag">
@@ -1067,7 +1092,7 @@
                     </div>
                     <div class="book-card" data-category="ensayo" onclick="openBookModal(7)">
                         <div class="book-wrapper">
-                            <img src="assets/covers/07RELATOS IMPOSIBLES_V1.png" alt="Relatos Imposibles (Vol. 1)" class="book-cover">
+                            <img src="assets/covers/07RELATOS IMPOSIBLES_V1.png" alt="Relatos Imposibles (Vol. 1)" class="book-cover" loading="lazy">
                             <div class="book-shadow"></div>
                         </div>
                         <div class="book-title-tag">
@@ -1088,7 +1113,7 @@
                 <div class="shelf-books">
                     <div class="book-card" data-category="infantil" onclick="openBookModal(8)">
                         <div class="book-wrapper">
-                            <img src="assets/covers/06CHOQUITITO-EL LIBRO SAGRADO DE LA DULZURA.png" alt="Choquitito: El Libro Sagrado de la Dulzura" class="book-cover">
+                            <img src="assets/covers/06CHOQUITITO-EL LIBRO SAGRADO DE LA DULZURA.png" alt="Choquitito: El Libro Sagrado de la Dulzura" class="book-cover" loading="lazy">
                             <div class="book-shadow"></div>
                         </div>
                         <div class="book-title-tag">
@@ -1099,7 +1124,7 @@
                     </div>
                     <div class="book-card" data-category="infantil" onclick="openBookModal(9)">
                         <div class="book-wrapper">
-                            <img src="assets/covers/11LAS AVENTURAS DE SULI_T1.png" alt="Las Aventuras de Suli (Temporada 1)" class="book-cover">
+                            <img src="assets/covers/11LAS AVENTURAS DE SULI_T1.png" alt="Las Aventuras de Suli (Temporada 1)" class="book-cover" loading="lazy">
                             <div class="book-shadow"></div>
                         </div>
                         <div class="book-title-tag">
@@ -1110,7 +1135,7 @@
                     </div>
                     <div class="book-card" data-category="infantil" onclick="openBookModal(10)">
                         <div class="book-wrapper">
-                            <img src="assets/covers/12LAS AVENTURAS DE SULI_T2.png" alt="Las Aventuras de Suli (Temporada 2)" class="book-cover">
+                            <img src="assets/covers/12LAS AVENTURAS DE SULI_T2.png" alt="Las Aventuras de Suli (Temporada 2)" class="book-cover" loading="lazy">
                             <div class="book-shadow"></div>
                         </div>
                         <div class="book-title-tag">
@@ -1121,7 +1146,7 @@
                     </div>
                     <div class="book-card" data-category="infantil" onclick="openBookModal(11)">
                         <div class="book-wrapper">
-                            <img src="assets/covers/02LAS AVENTURAS DE SULI_T3.png" alt="Las Aventuras de Suli (Temporada 3)" class="book-cover">
+                            <img src="assets/covers/02LAS AVENTURAS DE SULI_T3.png" alt="Las Aventuras de Suli (Temporada 3)" class="book-cover" loading="lazy">
                             <div class="book-shadow"></div>
                         </div>
                         <div class="book-title-tag">
@@ -1155,7 +1180,7 @@
 
                 <div class="modal-book-display">
                     <div class="modal-cover-wrap">
-                        <img src="" alt="Portada del Libro" class="modal-cover-img" id="modalCover">
+                        <img src="" alt="Portada del Libro" class="modal-cover-img" id="modalCover" loading="lazy">
                     </div>
                     <div class="modal-kdp-badge">
                         <span>📦 Edición Oficial Amazon KDP</span>
@@ -1211,6 +1236,7 @@
         <div id="casa-vanguardia" class="casa-block">
             <div class="casa-header">
                 <div class="casa-header-info">
+                    <a href="#puertas" class="casa-back-link">← Volver a las 4 Casas</a>
                     <h3>04 / La Casa de la Vanguardia</h3>
                     <p>Ecosistema de Plataformas Web y Software Propio</p>
                 </div>
@@ -1218,36 +1244,64 @@
             </div>
 
             <div class="showcase-grid-3">
-                <div class="showcase-item">
+                <div class="showcase-item showcase-expandable" tabindex="0" role="button" aria-expanded="false" aria-controls="det-portales">
                     <img src="assets/portales_autor_oficial.jpg" alt="Portales de Autor & Clientes"
-                        class="showcase-thumb">
+                        class="showcase-thumb" loading="lazy">
                     <div class="showcase-info">
-                        <span class="showcase-tag">6 PLATAFORMAS WEB ACTIVAS</span>
+                        <span class="showcase-tag">4 PLATAFORMAS ACTIVAS · 2 EN DESARROLLO</span>
                         <div class="showcase-title">Portales de Autor & Clientes</div>
-                        <div class="showcase-meta">trbandmusic.es, dudeduart.es, Turismo España, JJ Almela Web y La Mesa
-                            de Sal y Olivo.</div>
+                        <div class="showcase-meta">Ecosistema web propio para música, arte, marca personal y proyectos editoriales.</div>
+                        <div class="showcase-more">Ver detalle <span aria-hidden="true">+</span></div>
+                        <div class="showcase-details" id="det-portales">
+                            <div class="detail-group">
+                                <div class="detail-group-title">Activas</div>
+                                <ul class="detail-list">
+                                    <li><a href="https://trbandmusic.es" target="_blank" rel="noopener">trbandmusic.es</a><span> · Música / The Research Band</span></li>
+                                    <li><a href="https://dudeduart.es" target="_blank" rel="noopener">dudeduart.es</a><span> · Galería de arte</span></li>
+                                    <li><a href="https://khem.es" target="_blank" rel="noopener">khem.es</a><span> · Matriz creativa / productora</span></li>
+                                    <li><a href="https://jjalmela.com" target="_blank" rel="noopener">jjalmela.com</a><span> · Web de autor / proyecto JJ Almela</span></li>
+                                </ul>
+                            </div>
+                            <div class="detail-group">
+                                <div class="detail-group-title">En desarrollo</div>
+                                <ul class="detail-list detail-list-muted">
+                                    <li><span class="detail-name">La Esencia de un País (Turismo España)</span><span> · en construcción</span></li>
+                                    <li><span class="detail-name">La Mesa de Sal y Olivo</span><span> · en construcción</span></li>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <div class="showcase-item">
                     <img src="assets/estudios_interactivos.jpg" alt="Estudios Interactivos In-House"
-                        class="showcase-thumb">
+                        class="showcase-thumb" loading="lazy">
                     <div class="showcase-info">
                         <span class="showcase-tag">HERRAMIENTAS EN NAVEGADOR</span>
                         <div class="showcase-title">Estudios Interactivos In-House</div>
-                        <div class="showcase-meta">Interactive Flipbook Maker, Chord Player, Web Mastering Studio y
-                            Probador 3D.</div>
+                        <div class="showcase-meta">Aplicaciones web propias de uso interno para crear, probar y producir sin depender de plataformas externas: Interactive Flipbook Maker, Chord Player Studio, Web Mastering Studio y Probador 3D.</div>
                     </div>
                 </div>
 
-                <div class="showcase-item">
+                <div class="showcase-item showcase-expandable" tabindex="0" role="button" aria-expanded="false" aria-controls="det-b2b">
                     <img src="assets/sistemas_b2b_corporativos.jpg" alt="Sistemas B2B Corporativos"
-                        class="showcase-thumb">
+                        class="showcase-thumb" loading="lazy">
                     <div class="showcase-info">
                         <span class="showcase-tag">SISTEMAS B2B CORPORATIVOS</span>
                         <div class="showcase-title">Soluciones de Alto Impacto</div>
-                        <div class="showcase-meta">Dossiers ejecutivos, tarjetas 3D y herramientas de catalogación para
-                            inversión.</div>
+                        <div class="showcase-meta">Piezas digitales pensadas para presentación, venta y comunicación profesional.</div>
+                        <div class="showcase-more">Ver detalle <span aria-hidden="true">+</span></div>
+                        <div class="showcase-details" id="det-b2b">
+                            <ul class="detail-list">
+                                <li><span class="detail-name">Dossiers ejecutivos</span><span> · presentación de proyectos y catálogos</span></li>
+                                <li><span class="detail-name">Tarjetas / piezas 3D</span><span> · activos visuales de alto impacto</span></li>
+                                <li><span class="detail-name">Herramientas de catalogación</span><span> · organización y consulta de obra/activos</span></li>
+                                <li><span class="detail-name">Materiales para inversión y clientes</span><span> · formatos listos para compartir</span></li>
+                            </ul>
+                            <div style="margin-top: 1rem;">
+                                <a href="#contacto" class="casa-btn-link" style="padding: 0.5rem 0.9rem; font-size: 0.76rem;">Solicitar propuesta / dossier →</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1397,6 +1451,16 @@
                         "cover": "assets/covers/02LAS AVENTURAS DE SULI_T3.png",
                         "synopsis": "El emocionante clímax de la trilogía de Suli.\n\nTodos los misterios sembrados convergen en una gran aventura donde la sabiduría adquirida y el poder de la amistad serán puestos a prueba final. Una conclusión vibrante y emotiva para lectores de todas las edades.",
                         "amazonQuery": "Las+Aventuras+de+Suli+Temporada+3+Ted+Balgram"
+            },
+            {
+                        "title": "Donde el Agua se Queda Quieta",
+                        "author": "Ted Balgram",
+                        "category": "Novela íntima & narrativa emocional",
+                        "categoryType": "narrativa",
+                        "cover": "assets/covers/13DONDE EL AGUA SE QUEDA QUIETA.jpg",
+                        "synopsis": "«El agua siempre está ahí. No importa lo que pase arriba. El agua se queda quieta.»\n\nCuando Elena recibe la noticia de la muerte de su abuela Pilar, hereda mucho más que una vieja casa de piedra junto al lago de Sanabria: hereda una última voluntad que la obliga a detener su ordenada vida en la ciudad y mudarse allí durante tres meses de verano.\n\nAl llegar, descubre que no está sola. En el cobertizo del jardín vive Marcos, un fotógrafo analógico que retrató los últimos meses de su abuela y guarda un sobre lacrado con un secreto familiar enterrado durante quince años. Entre paseos en barca, tormentas de verano y revelados en blanco y negro, Elena tendrá que enfrentarse a las mentiras con las que creció y decidir si quiere volver a la vida que tenía... o aprender, por fin, a quedarse quieta donde el agua calma la corriente.",
+                        "amazonQuery": "Donde+el+Agua+se+Queda+Quieta+Ted+Balgram",
+                        "asin": "B0HTKBL3JB"
             }
 ];
 
@@ -1456,11 +1520,60 @@
         }
 
     </script>
+    <a href="#puertas" class="back-to-doors" id="backToDoors" aria-label="Volver a las 4 Casas" title="Volver a las 4 Casas">
+        <span class="back-to-doors-arrow">↑</span>
+        <span class="back-to-doors-text">4 Casas</span>
+    </a>
+
+    <script>
+        (function () {
+            const toggle = document.querySelector('.nav-toggle');
+            const nav = document.getElementById('main-nav');
+            if (!toggle || !nav) return;
+            toggle.addEventListener('click', function () {
+                const open = nav.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            nav.querySelectorAll('a').forEach(function (a) {
+                a.addEventListener('click', function () {
+                    nav.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            const backToDoors = document.getElementById('backToDoors');
+            const puertas = document.getElementById('puertas');
+            function updateBackToDoors() {
+                if (!backToDoors || !puertas) return;
+                const threshold = puertas.offsetTop + puertas.offsetHeight - 120;
+                const show = window.scrollY > threshold;
+                backToDoors.classList.toggle('visible', show);
+            }
+            window.addEventListener('scroll', updateBackToDoors, { passive: true });
+            window.addEventListener('resize', updateBackToDoors);
+            updateBackToDoors();
+
+            // Tarjetas expandibles (Vanguardia)
+            document.querySelectorAll('.showcase-expandable').forEach(function (card) {
+                function toggleCard(e) {
+                    if (e.target.closest('a')) return;
+                    const open = card.classList.toggle('open');
+                    card.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    const label = card.querySelector('.showcase-more');
+                    if (label) {
+                        label.childNodes[0].textContent = open ? 'Ocultar detalle ' : 'Ver detalle ';
+                    }
+                }
+                card.addEventListener('click', toggleCard);
+                card.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleCard(e);
+                    }
+                });
+            });
+        })();
+    </script>
 </body>
 
 </html>
-
-
-
-
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
