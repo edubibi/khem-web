@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula KHEM · El Oficio Compartido</title>
+    <meta name="description"
+        content="Aula KHEM: aprendizaje práctico en sonido, imagen, palabra y vanguardia.">
+    <meta name="theme-color" content="#08090c">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&family=Courier+Prime:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/khem_museo.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .aula-page-main {
+            width: 100%;
+        }
+
+        .aula-page-hero {
+            width: 100%;
+            padding: 4.5rem 2rem 5rem;
+            border-top: 1px solid rgba(197, 160, 89, 0.18);
+            background: linear-gradient(180deg, rgba(16, 19, 26, 0.65) 0%, rgba(8, 9, 12, 1) 100%);
+        }
+
+        .aula-page-hero .container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .aula-page-hero .section-header {
+            max-width: 780px;
+            margin: 0 auto 3.5rem;
+            text-align: center;
+        }
+
+        .aula-page-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.9rem, 4vw, 2.9rem);
+            color: var(--text-pure);
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .aula-page-hero .section-subtitle {
+            max-width: 680px;
+            margin: 0.9rem auto 0;
+        }
+
+        .aula-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.2rem;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .aula-card {
+            height: auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-gold);
+            border-top: 4px solid;
+            border-radius: 12px;
+            padding: 1.75rem;
+        }
+
+        .aula-card.sonido {
+            border-top-color: #3b82f6;
+        }
+
+        .aula-card.imagen {
+            border-top-color: #ef4444;
+        }
+
+        .aula-card.palabra {
+            border-top-color: #eab308;
+        }
+
+        .aula-card.vanguardia {
+            border-top-color: #22c55e;
+        }
+
+        .aula-card-image {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background: #ffffff;
+            border-radius: 6px;
+            padding: 14px;
+            margin-bottom: 1.25rem;
+            display: block;
+        }
+
+        .card-title {
+            min-height: 2.6em;
+            margin: 0 0 0.75rem;
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            line-height: 1.3;
+            letter-spacing: 0.5px;
+            color: var(--text-pure);
+        }
+
+        .card-desc {
+            margin: 0 0 1.25rem;
+            color: #c8c8d0;
+            font-size: 0.94rem;
+            line-height: 1.55;
+        }
+
+        .aula-card .btn-khem-primary {
+            align-self: flex-start;
+            margin-top: auto;
+            border: 0;
+            cursor: pointer;
+            font-family: var(--font-body);
+        }
+
+        .studio-view,
+        .workshop-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            overflow-y: auto;
+            background: #08090c;
+            color: var(--text-bone);
+        }
+
+        .studio-view.is-open,
+        .workshop-modal.is-open {
+            display: block;
+        }
+
+        .studio-view[hidden],
+        .workshop-modal[hidden] {
+            display: none !important;
+        }
+
+        .studio-view {
+            padding: 6.5rem clamp(1.25rem, 4vw, 4rem) 4rem;
+            border: 1px solid var(--accent-gold);
+        }
+
+        .studio-back,
+        .workshop-modal-back {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 2001;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 44px;
+            padding: 0.65rem 1rem;
+            background: #10131a;
+            border: 1px solid var(--accent-gold);
+            border-radius: 6px;
+            color: var(--text-bone);
+            font: 600 0.86rem var(--font-body);
+            cursor: pointer;
+        }
+
+        .studio-back:hover,
+        .workshop-modal-back:hover {
+            background: rgba(197, 160, 89, 0.16);
+        }
+
+        .studio-content {
+            width: min(100%, 1320px);
+            margin: 0 auto;
+        }
+
+        .studio-header {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            text-align: center;
+        }
+
+        .studio-eyebrow {
+            display: inline-block;
+            margin-bottom: 0.8rem;
+            color: var(--accent-gold);
+            font: 0.76rem var(--font-mono);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .studio-header h1 {
+            margin-bottom: 1rem;
+            color: var(--text-pure);
+            font: 600 clamp(1.75rem, 4vw, 3rem)/1.2 var(--font-serif);
+            letter-spacing: 0.04em;
+        }
+
+        .studio-header p {
+            max-width: 800px;
+            margin: 0 auto;
+            color: #c8c8d0;
+            line-height: 1.75;
+        }
+
+        .studio-section-title {
+            margin: 0 0 1.4rem;
+            color: var(--text-pure);
+            font: 600 clamp(1.2rem, 2vw, 1.65rem)/1.3 var(--font-serif);
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .method-card,
+        .listening-case {
+            height: auto;
+            padding: 1.35rem;
+            background: #10131a;
+            border: 1px solid var(--border-gold);
+            border-radius: 8px;
+        }
+
+        .method-card h3,
+        .listening-case h3 {
+            margin-bottom: 0.8rem;
+            color: var(--accent-gold);
+            font: 600 1rem/1.45 var(--font-serif);
+        }
+
+        .method-card p,
+        .listening-case p {
+            color: #c8c8d0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        .listening-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .listening-case {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .listening-case h3 {
+            margin: 0;
+        }
+
+        .listening-case h4 {
+            margin-bottom: 0.35rem;
+            color: var(--text-pure);
+            font: 600 0.78rem var(--font-mono);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .listening-case audio {
+            display: block;
+            width: 100%;
+            min-height: 42px;
+        }
+
+        .audio-pending {
+            margin-top: -0.5rem;
+            color: var(--accent-gold) !important;
+            font-size: 0.78rem !important;
+        }
+
+        .listening-case .prompt-text {
+            padding-left: 0.8rem;
+            border-left: 2px solid var(--accent-gold);
+        }
+
+        .prompt-unit {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .listening-case pre.prompt-text,
+        .study-details pre {
+            margin: 0;
+            color: #c8c8d0;
+            font: 0.78rem/1.65 var(--font-mono);
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .prompt-version {
+            color: var(--accent-gold);
+            font: 600 0.8rem var(--font-mono);
+            letter-spacing: 0.06em;
+        }
+
+        .study-details {
+            border-top: 1px solid var(--border-gold);
+            padding-top: 0.75rem;
+        }
+
+        .study-details summary {
+            color: var(--accent-gold);
+            cursor: pointer;
+            font: 600 0.8rem var(--font-mono);
+            letter-spacing: 0.04em;
+        }
+
+        .study-details pre {
+            margin-top: 0.9rem;
+        }
+
+        .pedagogy-note {
+            padding: 0.9rem;
+            background: rgba(197, 160, 89, 0.06);
+            border-left: 2px solid var(--accent-gold);
+        }
+
+        .copy-prompt {
+            align-self: flex-start;
+            margin-top: auto;
+            border: 0;
+            cursor: pointer;
+            font-family: var(--font-body);
+        }
+
+        .copy-status {
+            min-height: 1.4em;
+            color: var(--accent-gold) !important;
+            font-size: 0.8rem !important;
+        }
+
+        .workshop-modal {
+            z-index: 2100;
+            place-items: center;
+            padding: 1.25rem;
+            background: rgba(0, 0, 0, 0.84);
+        }
+
+        .workshop-modal.is-open {
+            display: grid;
+        }
+
+        .workshop-dialog {
+            position: relative;
+            width: min(100%, 560px);
+            padding: 3rem 2rem 2rem;
+            background: #08090c;
+            border: 1px solid var(--accent-gold);
+            border-radius: 12px;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+            text-align: center;
+        }
+
+        .workshop-dialog h2 {
+            margin-bottom: 0.8rem;
+            color: var(--accent-gold);
+            font: 600 clamp(1.35rem, 3vw, 1.8rem)/1.3 var(--font-serif);
+        }
+
+        .workshop-dialog p {
+            margin-bottom: 1.5rem;
+            color: #c8c8d0;
+            line-height: 1.7;
+        }
+
+        .workshop-modal-back {
+            position: static;
+            justify-content: center;
+        }
+
+        .visual-studio {
+            border-color: #9f3f42;
+            box-shadow: inset 0 0 0 1px rgba(197, 160, 89, 0.22);
+        }
+
+        .visual-studio .studio-back {
+            border-color: #b94f4d;
+            box-shadow: 0 0 18px rgba(185, 79, 77, 0.16);
+        }
+
+        .visual-studio .studio-back:hover {
+            background: rgba(185, 79, 77, 0.18);
+        }
+
+        .visual-studio .studio-eyebrow {
+            color: #e27b72;
+        }
+
+        .visual-studio .studio-section-title {
+            color: var(--accent-gold);
+        }
+
+        .visual-method-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .visual-pillar,
+        .figuratesse-notes {
+            padding: 1.35rem;
+            background: linear-gradient(145deg, #121318, #0d0e12);
+            border: 1px solid rgba(197, 160, 89, 0.38);
+            border-top: 2px solid #a84243;
+            border-radius: 8px;
+        }
+
+        .visual-pillar h3,
+        .figuratesse-notes h3 {
+            margin-bottom: 0.8rem;
+            color: var(--accent-gold);
+            font: 600 1rem/1.45 var(--font-serif);
+        }
+
+        .visual-pillar p,
+        .figuratesse-notes p {
+            margin: 0;
+            color: #c8c8d0;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .visual-study-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(270px, 0.8fr);
+            align-items: start;
+            gap: 1.25rem;
+        }
+
+        .figuratesse-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .figuratesse-artwork {
+            min-width: 0;
+            margin: 0;
+            overflow: hidden;
+            background: #101115;
+            border: 1px solid rgba(197, 160, 89, 0.38);
+            border-radius: 8px;
+        }
+
+        .figuratesse-artwork button {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 0;
+            overflow: hidden;
+            background: #08090c;
+            border: 0;
+            cursor: zoom-in;
+        }
+
+        .figuratesse-artwork button:focus-visible,
+        .figuratesse-viewer button:focus-visible {
+            outline: 2px solid var(--accent-gold);
+            outline-offset: 3px;
+        }
+
+        .figuratesse-artwork img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            transition: transform 220ms ease;
+        }
+
+        .figuratesse-artwork button:hover img {
+            transform: scale(1.035);
+        }
+
+        .figuratesse-artwork button span {
+            position: absolute;
+            right: 0.6rem;
+            bottom: 0.6rem;
+            padding: 0.35rem 0.55rem;
+            background: rgba(8, 9, 12, 0.86);
+            border: 1px solid rgba(197, 160, 89, 0.55);
+            border-radius: 4px;
+            color: var(--text-bone);
+            font: 0.68rem var(--font-mono);
+        }
+
+        .figuratesse-artwork figcaption {
+            padding: 0.75rem 0.85rem;
+            color: #e8dfd0;
+            font: 0.76rem/1.5 var(--font-mono);
+        }
+
+        .figuratesse-notes {
+            position: sticky;
+            top: 1rem;
+        }
+
+        .figuratesse-notes h3:not(:first-child) {
+            margin-top: 1.35rem;
+        }
+
+        .figuratesse-viewer {
+            width: 100vw;
+            max-width: 100vw;
+            height: 100vh;
+            max-height: 100vh;
+            margin: 0;
+            padding: 1rem 1.25rem;
+            background: #08090c;
+            border: 0;
+            color: var(--text-bone);
+        }
+
+        .figuratesse-viewer::backdrop {
+            background: rgba(0, 0, 0, 0.94);
+        }
+
+        .figuratesse-viewer[open] {
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr) auto;
+            gap: 0.75rem;
+        }
+
+        .figuratesse-viewer-header,
+        .figuratesse-viewer-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .figuratesse-viewer-title,
+        .figuratesse-viewer-footer {
+            color: #c8c8d0;
+            font: 0.75rem/1.5 var(--font-mono);
+        }
+
+        .figuratesse-viewer button {
+            min-height: 42px;
+            padding: 0.55rem 0.85rem;
+            background: #10131a;
+            border: 1px solid var(--accent-gold);
+            border-radius: 5px;
+            color: var(--text-bone);
+            cursor: pointer;
+        }
+
+        .figuratesse-viewer-stage {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            align-items: center;
+            gap: clamp(0.5rem, 2vw, 1.5rem);
+            min-height: 0;
+        }
+
+        .figuratesse-viewer-stage figure {
+            display: grid;
+            justify-items: center;
+            gap: 0.6rem;
+            min-width: 0;
+            min-height: 0;
+            margin: 0;
+        }
+
+        .figuratesse-viewer-stage img {
+            display: block;
+            max-width: 100%;
+            max-height: calc(100vh - 8.5rem);
+            object-fit: contain;
+        }
+
+        .figuratesse-viewer-stage figcaption {
+            color: var(--accent-gold);
+            font: 0.78rem var(--font-mono);
+            text-align: center;
+        }
+
+        .visual-study-heading {
+            margin-top: 3rem;
+        }
+
+        .aula-cta-box .btn-khem-primary {
+            font-family: var(--font-body);
+        }
+
+        @media (max-width: 900px) {
+            .method-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .visual-method-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .listening-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .visual-study-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .figuratesse-notes {
+                position: static;
+            }
+        }
+
+        @media (max-width: 800px) {
+            body {
+                padding-top: 60px;
+            }
+
+            .aula-page-hero {
+                padding: 3rem 1.25rem 4rem;
+            }
+
+            .aula-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .card-title {
+                min-height: auto;
+            }
+
+            .studio-view {
+                padding: 5.5rem 1rem 2rem;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .method-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .visual-method-grid,
+            .figuratesse-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .aula-card {
+                padding: 1.25rem;
+            }
+
+            .aula-card-image {
+                height: 220px;
+            }
+
+            .workshop-dialog {
+                padding: 2.5rem 1.25rem 1.5rem;
+            }
+
+            .figuratesse-viewer {
+                padding: 0.75rem;
+            }
+
+            .figuratesse-viewer-stage {
+                grid-template-columns: 42px minmax(0, 1fr) 42px;
+                gap: 0.35rem;
+            }
+
+            .figuratesse-viewer-stage button {
+                padding: 0.4rem;
+                font-size: 0.8rem;
+            }
+
+            .figuratesse-viewer-header,
+            .figuratesse-viewer-footer {
+                align-items: flex-start;
+                font-size: 0.68rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="khem-nav">
+        <a href="index.html" class="khem-brand">
+            <span class="khem-brand-logo">KHEM</span>
+            <span class="khem-seal-erc">ERC</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+            aria-controls="main-nav">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="main-nav" class="main-nav">
+            <ul class="nav-links">
+                <li><a href="index.html#puertas">Las 4 Casas</a></li>
+                <li><a href="index.html#magnitud">Magnitud</a></li>
+                <li><a href="index.html#manifiesto">Manifiesto</a></li>
+                <li><a href="aula.html">Aula KHEM</a></li>
+                <li><a href="index.html#muestrario">Muestrario</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <a href="index.html#contacto" class="nav-action-btn">Despacho de Autor</a>
+    </header>
+
+    <main class="aula-page-main">
+        <section class="aula-page-hero" aria-labelledby="aula-title">
+            <div class="container">
+                <div class="section-header">
+                    <span class="khem-eyebrow">AULA KHEM · ESCUELA VIVA</span>
+                    <h1 id="aula-title" class="aula-page-title">Aula KHEM: El Oficio Compartido</h1>
+                    <p class="section-subtitle">
+                        Cuatro territorios de aprendizaje práctico donde el estudio, el taller y el código se
+                        transmiten sin filtros.
+                    </p>
+                    <a href="index.html" class="aula-back-btn">← Volver a KHEM</a>
+                </div>
+
+                <div class="aula-grid" id="aula-grid">
+                    <article class="aula-card sonido" id="mesa-01">
+                        <img class="aula-card-image" src="assets/aulas/mesa_01_sonido.png"
+                            alt="Mesa de Arquitectura Sonora y Dirección con IA">
+                        <h2 class="card-title">Arquitectura Sonora y Dirección con IA</h2>
+                        <p class="card-desc">Convierte atmósferas en decisiones musicales.</p>
+                        <button type="button" class="btn-khem-primary" id="laboratorio-toggle"
+                            aria-haspopup="dialog" aria-controls="studio-view">
+                            Abrir Laboratorio Sonoro ➔
+                        </button>
+                    </article>
+
+                    <article class="aula-card imagen" id="mesa-02">
+                        <img class="aula-card-image" src="assets/aulas/mesa_02_imagen.png"
+                            alt="Mesa de Lenguajes Pictóricos">
+                        <h2 class="card-title">Lenguajes Pictóricos y el Ojo del Pintor</h2>
+                        <p class="card-desc">Construye un lenguaje plástico propio.</p>
+                        <button type="button" class="btn-khem-primary visual-studio-toggle"
+                            aria-haspopup="dialog" aria-controls="visual-studio-view">
+                            Entrar en Mesa Visual ➔
+                        </button>
+                    </article>
+
+                    <article class="aula-card palabra" id="mesa-03">
+                        <img class="aula-card-image" src="assets/aulas/mesa_03_palabra.png"
+                            alt="Mesa de Observación y Escritura">
+                        <h2 class="card-title">Observación, Pensamiento Crítico y Edición</h2>
+                        <p class="card-desc">Escribe para observar más allá del ruido.</p>
+                        <button type="button" class="btn-khem-primary workshop-toggle"
+                            data-title="Mesa 03 · Observación y Edición"
+                            aria-haspopup="dialog" aria-controls="workshop-modal">
+                            Abrir Cuaderno Editorial ➔
+                        </button>
+                    </article>
+
+                    <article class="aula-card vanguardia" id="mesa-04">
+                        <img class="aula-card-image" src="assets/aulas/mesa_04_vanguardia.png"
+                            alt="Mesa de Arquitectura Digital">
+                        <h2 class="card-title">El Artista como Arquitecto Digital</h2>
+                        <p class="card-desc">Diseña herramientas creadas desde tu propio criterio.</p>
+                        <button type="button" class="btn-khem-primary workshop-toggle"
+                            data-title="Mesa 04 · Arquitectura Digital"
+                            aria-haspopup="dialog" aria-controls="workshop-modal">
+                            Explorar Arquitectura Digital ➔
+                        </button>
+                    </article>
+                </div>
+
+                <div class="aula-cta-box">
+                    <p>¿Eres docente, institución cultural, estudiante o creador y quieres explorar colaboraciones
+                        pedagógicas?</p>
+                    <a href="mailto:contacto@khemcreative.es?subject=Consulta%20Aula%20KHEM"
+                        class="btn-khem-primary">Contactar con Aula KHEM ➔</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer
+        style="text-align: center; padding: 50px 20px 100px 20px; border-top: 1px solid var(--border-subtle); color: var(--text-stone); font-size: 0.88rem; letter-spacing: 0.02em;">
+        <p style="margin: 0; line-height: 1.8;">
+            &copy; 2026 · Web creada por <strong style="color: var(--text-bone); font-weight: 600;">Eduardo Ramírez de
+                Cartagena</strong> para <span style="color: var(--accent-gold); font-weight: 600;">Khem Aura
+                Creative</span>. Todos los derechos reservados.
+        </p>
+    </footer>
+
+    <section class="studio-view" id="studio-view" role="dialog" aria-modal="true"
+        aria-labelledby="studio-heading" tabindex="-1" hidden>
+        <button type="button" class="studio-back" id="studio-close">← Volver a las 4 Mesas</button>
+        <div class="studio-content">
+            <header class="studio-header">
+                <span class="studio-eyebrow">Sala 01 · Arquitectura Sonora («De la mano al prompt»)</span>
+                <h1 id="studio-heading">AULA 01 · DEL IMPULSO A LA PARTITURA GENERATIVA</h1>
+                <p>
+                    Una metodología de dirección musical afinada tras más de 7.600 prompts en Suno y 2.168 obras
+                    catalogadas: traducir una intención humana en instrucciones sonoras precisas, comparables y
+                    reproducibles.
+                </p>
+            </header>
+
+            <section aria-labelledby="method-heading">
+                <h2 class="studio-section-title" id="method-heading">Los 4 Pilares del Método</h2>
+                <div class="method-grid">
+                    <article class="method-card">
+                        <h3>01. Alfabetización Prompt-Musical</h3>
+                        <p>Traducir emociones e intención narrativa en vocabulario técnico de timbre, armonía y
+                            producción.</p>
+                    </article>
+                    <article class="method-card">
+                        <h3>02. Método del Doble Motor</h3>
+                        <p>Equilibrar la arquitectura musical (instrumentación/ritmo) con la dirección vocal y
+                            dinámica sin que se pisen.</p>
+                    </article>
+                    <article class="method-card">
+                        <h3>03. Precedencia Sintáctica</h3>
+                        <p>El orden altera el producto; fijar primero género, tempo y carácter antes que los
+                            instrumentos solistas.</p>
+                    </article>
+                    <article class="method-card">
+                        <h3>04. Plantilla Universal</h3>
+                        <p>Estructura modular reproducible para mantener coherencia sonora a lo largo de un álbum
+                            completo.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section aria-labelledby="listening-heading">
+                <h2 class="studio-section-title" id="listening-heading">Estudio de Audición Comparada</h2>
+                <div class="listening-grid">
+                    <article class="listening-case">
+                        <h3>01 · SOY MEJOR</h3>
+                        <audio src="assets/audio/soy_mejor.mp3" controls preload="none"
+                            aria-label="Audición de Soy Mejor"></audio>
+                        <p class="audio-pending">MP3 pendiente. Añade el archivo en
+                            <code>assets/audio/soy_mejor.mp3</code>.</p>
+                        <div>
+                            <h4>La Chispa Sensorial</h4>
+                            <p>Impulso de carretera, funk sincopado y la euforia de romper la inercia en un estribillo
+                                que pasa de Mi menor a Sol mayor.</p>
+                        </div>
+                        <div class="prompt-unit">
+                            <h4>Prompt real de Suno</h4>
+                            <pre class="prompt-text">Late 70s and early 80s energetic jazz-rock and funk-fusion with electric big band brass in E minor modulating to G major, 134 bpm, driving syncopated groove with Tower of Power-style sixteenth-note fingerstyle bass, tight punchy drum kit with crisp dry snare and tight hi-hat, incisive tight horn section with trumpet, tenor sax and trombone stabs in the style of Chicago and Blood Sweat and Tears, percussive Rhodes and Chick Corea-style electric piano riffs, biting clean funk guitar chops, no arpeggios; raspy soulful expressive Spanish male lead vocals alternating with dynamic male and female vocal duo in the verses, soaring brass-backed chorus harmonies; Steely Dan sophisticated extended chords, tight dry studio mix, sudden punchy stops and tight syncopated outro</pre>
+                            <button type="button" class="btn-khem-primary copy-prompt">📋 Copiar Prompt</button>
+                            <p class="copy-status" aria-live="polite"></p>
+                        </div>
+                        <div>
+                            <h4>Letra / Estructura de dirección</h4>
+                            <details class="study-details">
+                                <summary>Ver letra, acordes y dirección vocal</summary>
+                                <pre>[INTRO - SYNTH AND BRASS RIFF]
+[Em9] [Am9] [D13] [Gmaj9] [B7#9]
+[Em9] [Am9] [D13] [Gmaj9] [B7#9]
+
+[VERSE 1 - DORIAN FUNK GROOVE]
+[Em7] [D7#9] [Gm9] [A13]
+Suelta ya las manos del volante
+[Em7] [Gm9] [C7+] [A13]
+Dime ahora lo que sientes de verdad
+[Em7] [A13]
+Pisa a fondo y rompe los cristales
+[Em7] [A13]
+Que este tiempo corre sin parar
+
+[DUO two voices, male and famale]
+[Cmaj7] [Bm7]
+Oí el trueno y sentí el pulso entrar
+[Am9] [B7#9]
+Quemando el asfalto al despertar
+[Cmaj7] [Bm7]
+Se acabo esperar en la penumbra
+[Am9] [B7#9]
+Toca el cable y prende la señal
+
+[CHORUS - MAJOR KEY BRASS EXPLOSION]
+[Gmaj7] [D/F#]
+Y soy mejor, tanto o más, lo mejor
+[Em9] [Cmaj7]
+El mejor maldito día que viví
+[Am9] [D13sus4]
+Arde el thirco en mitad del temporal
+[Cmaj7] [D6] [Em9]
+Bailando en un cable de alta tensión
+
+[Gmaj7] [D/F#]
+Mejor, tan soñador de despertar
+[Em9] [Cmaj7]
+Mira como zede el hierro al pasar
+[Am9] [D13sus4]
+Todo es claro, todo es de verdad
+[Cmaj7] [D6] [Em9]
+Y soy mejor, tanto o más, lo mejor
+
+[INTERLUDE - BASS PEDAL ON E]
+[Em9] [D/E] [Cmaj7/E] [B7#9/E]
+
+[VERSE 2 - DORIAN FUNK GROOVE]
+[Em7] [D7#9] [Gm9] [A13]
+Sube al juego y haz tu apuesta ya
+[Em7] [Gm9] [C7+] [A13]
+No queda nada que perder aquí
+[Em7] [A13]
+Café frio bajo luth de neón
+[Em7] [A13]
+Todo encaja al fin en su lugar
+
+[DUO two voices, male and famale]
+[Cmaj7] [Bm7]
+Deje las sombras tiradas por el suelo
+[Am9] [B7#9]
+Ya no vivo así nunca jamas
+[Cmaj7] [Bm7]
+Thielos abiertos de par en par
+[Am9] [B7#9]
+Nadie nos podrá volver a atar
+
+[CHORUS - MAJOR KEY BASS EXPLOSION]
+[Gmaj7] [D/F#]
+Y soy mejor, tanto o más, lo mejor
+[Em9] [Cmaj7]
+El mejor maldito día que viví
+[Am9] [D13sus4]
+Arde el thirco en mitad del temporal
+[Cmaj7] [D6] [Em9]
+Bailando en un cable de alta tensión
+
+[Gmaj7] [D/F#]
+Mejor, tan soñador de despertar
+[Em9] [Cmaj7]
+Mira como zede el hierro al pasar
+[Am9] [D13sus4]
+Todo es claro, todo es de verdad
+[Cmaj7] [D6] [Em9]
+Y soy mejor, tanto o más, lo mejor
+
+[BRIDGE - GUITAR AND KEYBOARD SOLO]
+[Cmaj7] [B7#9] [Em9] [A13]
+[Am9] [Bm7] [Cmaj7] [D13sus4] [D13]
+
+[FINAL CHORUS - FULL BIG BAND AT PEAK POWER]
+[Gmaj7] [D/F#]
+Y soy mejor, tanto o más, lo mejor
+[Em9] [Cmaj7]
+El mejor maldito día que viví
+[Am9] [D13sus4]
+Arde el thirco en mitad del temporal
+[Cmaj7] [D6] [Em9]
+Bailando en un cable de alta tensión
+
+[Gmaj7] [D/F#]
+Mejor, tan soñador de despertar
+[Em9] [Cmaj7]
+Mira como zede el hierro al pasar
+[Am9] [D13sus4]
+Todo es claro, todo es de verdad
+[Cmaj7] [D6] [Em9]
+Y soy mejor, tanto o más, lo mejor
+
+[OUTRO - TIGHT SYNCOPATED HIT]
+[Em9]
+[Am9]
+[B7#9]
+[Em9]
+[ABRUPT STOP]</pre>
+                            </details>
+                        </div>
+                    </article>
+
+                    <article class="listening-case">
+                        <h3>02 · HIJOS DE LAS ESTRELLAS</h3>
+                        <audio src="assets/audio/hijos_de_las_estrellas.mp3" controls preload="none"
+                            aria-label="Audición de Hijos de las estrellas"></audio>
+                        <p class="audio-pending">MP3 pendiente. Añade el archivo en
+                            <code>assets/audio/hijos_de_las_estrellas.mp3</code>.</p>
+                        <div>
+                            <h4>La Chispa Sensorial</h4>
+                            <p>Una génesis cósmica que parte de Rhodes y violín suspendidos, irrumpe en rock progresivo
+                                y termina en un susurro.</p>
+                        </div>
+                        <div class="prompt-unit">
+                            <h4>Evolución real de los prompts de Suno</h4>
+                            <p class="pedagogy-note">V1 quedó como balada épica a 75 BPM; V2 conservó la intro y aceleró
+                                a 122 BPM con más mordiente. La V3 definitiva equilibra el groove jazz-funk a 130 BPM,
+                                incorpora armónica y bajo fretless slap y afina la dicción castellana con grafías
+                                fonéticas.</p>
+                        </div>
+                        <div class="prompt-unit">
+                            <span class="prompt-version">VERSIÓN 1 · BALADÓN ÉPICO / PROG SINFÓNICO</span>
+                            <pre class="prompt-text">symphonic progressive rock, jazz fusion harmony, Fender Rhodes, virtuoso folk-rock violin, melodic lyrical electric guitar solo, fretless bass, 6/8 time signature, 75 bpm, atmospheric cosmic, male vocal</pre>
+                            <button type="button" class="btn-khem-primary copy-prompt">📋 Copiar Prompt V1</button>
+                            <p class="copy-status" aria-live="polite"></p>
+                        </div>
+                        <div class="prompt-unit">
+                            <span class="prompt-version">VERSIÓN 2 · INTRO CÓSMICA + CAÑA Y VELOCIDAD</span>
+                            <pre class="prompt-text">fast progressive rock, driving 122 bpm, aggressive folk-rock violin riff, heavy electric guitar, Fender Rhodes intro, punchy bassline, energetic drums, Camel fast fusion, male rock vocal</pre>
+                            <button type="button" class="btn-khem-primary copy-prompt">📋 Copiar Prompt V2</button>
+                            <p class="copy-status" aria-live="polite"></p>
+                        </div>
+                        <div class="prompt-unit">
+                            <span class="prompt-version">VERSIÓN 3 · DEFINITIVA SELECCIONADA</span>
+                            <pre class="prompt-text">Progressive rock, with progressive art rock and jazz-funk fusion; lush reverberant production and wide delay tails; solo Fender Rhodes opening into soaring acoustic violin, melodic electric guitar, warm fretless slap bass, and answering harmonica, followed by a sophisticated Rhodes solo, virtuosic harmonica lead, delayed guitar solo, layered choruses, and warm Rhodes-and-violin fade; smooth expressive male vocal in Spanish, sung with warm harmonies and a whispered ending; elegant 130 bpm groove</pre>
+                            <button type="button" class="btn-khem-primary copy-prompt">📋 Copiar Prompt V3</button>
+                            <p class="copy-status" aria-live="polite"></p>
+                        </div>
+                        <details class="study-details">
+                            <summary>Ver letra fonética y estructura de dirección definitiva (V3)</summary>
+                            <pre>[Atmospheric space Intro]
+[Solo Fender Rhodes electric piano with lush jazz chords]
+[Slow expressive acoustic HARMONICA melody, floating, cosmic, reverberant]
+[No drums, suspended in space]
+
+[Subtle hi-hat and tasteful rimshot, elegant mid-tempo groove 130 bpm]
+
+[Verse 1 - Fast and punchy]
+Crutharon la noche de un zielo olvidado,
+buscando en la roca el metal sagrado.
+Un mundo de sombra, de fango y de sed,
+donde el dios extranjero tendió su red.
+
+[Fender Rhodes electric piano, harmonica fills between vocal lines]
+
+[Verse 2 - Driving forward]
+Tomaron la arthilla del lecho del río,
+mezzclaron su sangre en el barro vathío.
+Hithieron al hombre para obedether...
+¡pero un fuego prohibido empethó a nather!
+
+[Chorus - [Jazz fusion, Jethro Tull style, warm clean guitars and soaring acoustic violin]
+¡Hijos de las estrellas!
+Llevamos el fuego en las venas.
+Cautivos de un tiempo prestado,
+soñando con mundos que nos han robado.
+¡Hijos de las estrellas!
+Nos dieron el barro para trabajar...
+¡pero olvidaron quitarnos las alas para volar!
+
+[Instrumental Break - Pure Fusion Elegance]
+[Yellowjackets inspired Fender Rhodes solo, rich sophisticated harmony]
+[Harmonica solo, folk-prog Jethro Tull style, melodic and virtuosic]
+[Lyrical melodic electric guitar solo, Andy Latimer Camel style, singing tone with delay]
+
+[Chorus - [Full band, Jethro Tull style, layered warm harmonies]
+¡Hijos de las estrellas!
+Llevamos el fuego en las venas.
+Cautivos de un tiempo prestado,
+¡los amos murieron, el hombre ha quedado!
+¡Hijos de las estrellas!
+Nos dieron el barro para trabajar...
+¡pero el universo es nuestro lugar!
+
+[Chorus - [Full band, Jethro Tull style, layered warm harmonies]
+¡Hijos de las estrellas!
+Llevamos el fuego en las venas.
+Cautivos de un tiempo prestado,
+soñando con mundos que nos han robado.
+¡Hijos de las estrellas!
+Nos dieron el barro para trabajar...
+¡pero olvidaron quitarnos las alas para volar!
+
+[Outro]
+[Music slowly settles down, warm Rhodes chords and violin]
+[Gentle bass sustain]
+[Spoken whisper, subtle and ironic]
+[singing chorus]
+Cuidado Enlil...amo del mundo...o no.
+[Final drum kick and crash]
+[End]</pre>
+                        </details>
+                    </article>
+
+                    <article class="listening-case">
+                        <h3>03 · SEEKING A HARBOR</h3>
+                        <audio src="assets/audio/seeking_a_harbor.mp3" controls preload="none"
+                            aria-label="Audición de Seeking a Harbor"></audio>
+                        <p class="audio-pending">MP3 pendiente. Añade el archivo en
+                            <code>assets/audio/seeking_a_harbor.mp3</code>.</p>
+                        <div>
+                            <h4>La Chispa Sensorial</h4>
+                            <p>Un viaje íntimo por cubierta al amanecer: calma marinera, recuerdos y una búsqueda de
+                                refugio emocional.</p>
+                        </div>
+                        <div class="prompt-unit">
+                            <h4>Prompt real de Suno</h4>
+                            <pre class="prompt-text">jazz rock jazz fusion smooth jazz contemporary (harmonica) and touch Southern rock with blues, jazz funk fusion electric piano fender rhodes, violin, ewi funky slap bass 140 bpm lyrics prompt section instrumental intro ewi electronic wind instrument fender rhodes with funky slap bass
+Key center A minor, modal harmony with melodic minor color, Strictly non-Latin style: no Latin jazz, no Brazilian, no bossa nova, no samba, no flamenco, Male vocal sung in Castilian Spanish (Spain), neutral European pronunciation, intimate and expressive, Use provided lyrics exactly as written, Arrangement:
+Solo violin as main lead instrument, warm tone, expressive phrasing, subtle slides, light vibrato, forward in the mix, Electric guitar secondary, Rhodes piano active, melodic bass, Soft fusion drums (brushes or light sticks), controlled dynamics, no heavy hits, Mix: natural dynamics, clean separation, no heavy compression, no distortion, balanced levels, violin forward, vocals clear and present</pre>
+                            <button type="button" class="btn-khem-primary copy-prompt">📋 Copiar Prompt</button>
+                            <p class="copy-status" aria-live="polite"></p>
+                        </div>
+                        <div>
+                            <h4>Letra / Estructura de dirección</h4>
+                            <details class="study-details">
+                                <summary>Ver letra, acordes y estructura completa</summary>
+                                <pre>[Verse 1]
+[Male vocals, complex harmony]
+[Am9] We left our cabin quiet on the [Bm11/A] starboard
+[Fmaj7#11/A] with the morning voices drifting over [G6/A] water
+[Am9] We walked the deck slowly through the [Bm11/A] sunlight
+[Fmaj7#11/A] while the ocean whispered what [E7alt] waits
+
+[Verse 2]
+[Am9] At the railing’s edge we found a [Bm11/A] moment
+[Fmaj7#11/A] and a folded letter speaking of [G6/A] journeys
+[Am9] We crossed the promenade without [Bm11/A] hurry
+[Fmaj7#11/A] carrying names and memories [E7#9] close
+
+[Pre-Chorus: Heavy polyrhythmic drum fills, rising tension]
+[Fmaj7] [Em11] [Eb13] [D7#9]
+
+[Chorus: Sudden Key Change modulation +4 semitones, heavy brass and synths]
+[C#m9] We are [D#m11/C#] drifting
+[Amaj7#11/C#] while the world keeps turning [B6/C#] below
+[C#m9] Seeking a [D#m11/C#] harbor
+[Amaj7#11/C#] where every word [G#7alt] can unfold
+[C#m9] We are [D#m11/C#] drifting
+[Amaj7#11/C#] holding onto that [B6/C#] glow
+[C#m9] The morning [D#m11/C#] opens
+[Amaj7#11/C#] and carries us [G#7#9] home
+
+[Instrumental Break: EWI and Slap Bass solo over unpredictable chords]
+[Bm9] [Bb13] [Ebmaj7] [Am11]
+[D13b9] [Gmaj9] [C#m7b5] [F#7alt]
+
+[Verse 3]
+[Am9] In a quiet hallway someone spoke your [Bm11/A] story
+[Fmaj7#11/A] like a gentle echo rising from the [G6/A] corridor
+[Am9] We followed the laughter left by [Bm11/A] evening
+[Fmaj7#11/A] until the hush of twilight [E7alt] found us
+
+[Chorus: Sudden Key Change modulation +4 semitones, maximum energy]
+[C#m9] We are [D#m11/C#] drifting
+[Amaj7#11/C#] while the world keeps turning [B6/C#] below
+[C#m9] Seeking a [D#m11/C#] harbor
+[Amaj7#11/C#] where every word [G#7alt] can unfold
+[C#m9] We are [D#m11/C#] drifting
+[Amaj7#11/C#] holding onto that [B6/C#] glow
+[C#m9] The morning [D#m11/C#] opens
+[Amaj7#11/C#] and carries us [G#7#9] home
+
+[Chorus: Sudden Key Change modulation +4 semitones, maximum energy]
+[C#m9] We are [D#m11/C#] drifting
+[Amaj7#11/C#] while the world keeps turning [B6/C#] below
+[C#m9] Seeking a [D#m11/C#] harbor
+[Amaj7#11/C#] where every word [G#7alt] can unfold
+[C#m9] We are [D#m11/C#] drifting
+[Amaj7#11/C#] holding onto that [B6/C#] glow
+[C#m9] The morning [D#m11/C#] opens
+[Amaj7#11/C#] and carries us [G#7#9] home
+
+[Outro]
+[F#m11] [F13] [Bbmaj7] [A7alt]
+[Am9] (hold chord and fade out)</pre>
+                            </details>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <section class="studio-view visual-studio" id="visual-studio-view" role="dialog" aria-modal="true"
+        aria-labelledby="visual-studio-heading" tabindex="-1" hidden>
+        <button type="button" class="studio-back" id="visual-studio-close">← Volver a las 4 Mesas</button>
+        <div class="studio-content">
+            <header class="studio-header">
+                <span class="studio-eyebrow">Sala 02 · Lenguajes Pictóricos y el Ojo del Pintor</span>
+                <h1 id="visual-studio-heading">AULA 02 · DEL PIGMENTO AL LENGUAJE PROPIO</h1>
+                <p>
+                    Un taller para construir 63 familias estilísticas originales y reconocibles sin ceder a la máquina
+                    el criterio pictórico: dirigir la materia, decidir la luz y saber cuándo detenerse.
+                </p>
+            </header>
+
+            <section aria-labelledby="visual-method-heading">
+                <h2 class="studio-section-title" id="visual-method-heading">Los 3 Pilares del Taller Pictórico</h2>
+                <div class="visual-method-grid">
+                    <article class="visual-pillar">
+                        <h3>01. Invención de 63 Lenguajes Propios</h3>
+                        <p>
+                            Crear gramáticas plásticas reconocibles —<i>Materdigisse, Cubesse, NeoInk, Espatac,
+                                Borácarb, Impastus</i> y <i>Figuratesse</i>— en lugar de repetir una imitación genérica:
+                            cada lenguaje organiza sus formas, materia y decisiones visuales.
+                        </p>
+                    </article>
+                    <article class="visual-pillar">
+                        <h3>02. El Ojo del Pintor frente a la IA Visual</h3>
+                        <p>
+                            Aplicar cincuenta años de oficio para dirigir la luz, medir el peso matérico y reconocer
+                            cuándo detener el proceso. La herramienta propone; el ojo del pintor decide qué respira y
+                            qué permanece en el lienzo.
+                        </p>
+                    </article>
+                    <article class="visual-pillar">
+                        <h3>03. Escala Arquitectónica y Movimiento</h3>
+                        <p>
+                            Expandir la obra estática hacia el gran formato B2B de la <i>Colección Magna</i> y llevar
+                            la pintura al tiempo mediante <i>Cinemagraphs 4K</i>, cuidando que el movimiento prolongue
+                            el lenguaje de la obra.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section aria-labelledby="figuratesse-heading">
+                <h2 class="studio-section-title visual-study-heading" id="figuratesse-heading">
+                    Estudio de Anatomía Visual · Caso Vivo: «63 · FIGURATESSE»
+                </h2>
+                <div class="visual-study-layout">
+                    <div class="figuratesse-gallery" aria-label="Galería de obras Figuratesse">
+                        <figure class="figuratesse-artwork">
+                            <button type="button" data-figuratesse-image
+                                aria-label="Ampliar Calao Rinoceronte de Sumatra">
+                                <img src="assets/aulas/figuratesse/Calao%20Rinoceronte%20de%20Sumatra.jpg"
+                                    alt="Calao rinoceronte en una selva de color, empastes y goteos de la serie Figuratesse"
+                                    loading="lazy">
+                                <span>Ampliar obra</span>
+                            </button>
+                            <figcaption>Calao Rinoceronte de Sumatra</figcaption>
+                        </figure>
+                        <figure class="figuratesse-artwork">
+                            <button type="button" data-figuratesse-image
+                                aria-label="Ampliar Flamingo de Malasia">
+                                <img src="assets/aulas/figuratesse/Flamingo%20de%20Malasia.jpg"
+                                    alt="Flamenco sobre una superficie acuática pictórica con goteos de color"
+                                    loading="lazy">
+                                <span>Ampliar obra</span>
+                            </button>
+                            <figcaption>Flamingo de Malasia</figcaption>
+                        </figure>
+                        <figure class="figuratesse-artwork">
+                            <button type="button" data-figuratesse-image
+                                aria-label="Ampliar ibis escarlata roja en Kolala Lumpur">
+                                <img src="assets/aulas/figuratesse/ibis%20escarlata%20roja%20en%20Kolala%20Lumpur.jpg"
+                                    alt="Ibis escarlata roja entre manchas verdes, azules y amarillas"
+                                    loading="lazy">
+                                <span>Ampliar obra</span>
+                            </button>
+                            <figcaption>Ibis escarlata roja en Kolala Lumpur</figcaption>
+                        </figure>
+                        <figure class="figuratesse-artwork">
+                            <button type="button" data-figuratesse-image
+                                aria-label="Ampliar Pavo Real de la India">
+                                <img src="assets/aulas/figuratesse/Pavo%20Real%20de%20la_India.jpg"
+                                    alt="Pavo real azul rodeado por un plumaje pictórico verde y dorado"
+                                    loading="lazy">
+                                <span>Ampliar obra</span>
+                            </button>
+                            <figcaption>Pavo Real de la India</figcaption>
+                        </figure>
+                    </div>
+
+                    <aside class="figuratesse-notes" aria-label="Ficha técnica de taller">
+                        <h3>La Tensión Matérica</h3>
+                        <p>
+                            El empaste grueso de espátula sostiene el peso; el goteo líquido controlado lo atraviesa y
+                            le opone ritmo. La tensión nace de hacer convivir ambos gestos sin que uno anule al otro.
+                        </p>
+                        <h3>La Dirección de Luz</h3>
+                        <p>
+                            Construir la luz con color y contraste de materia: reservar zonas, ordenar brillos y sombras
+                            y guiar la mirada sin uniformar la superficie ni borrar sus accidentes.
+                        </p>
+                        <h3>El Criterio de Corte</h3>
+                        <p>
+                            Corregir repeticiones, bordes demasiado perfectos y gestos que explican de más. Descartar lo
+                            que distrae, conservar la irregularidad significativa y detenerse antes de pulir la huella
+                            hasta vaciarla de pulso humano.
+                        </p>
+                    </aside>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <dialog class="figuratesse-viewer" id="figuratesse-viewer" aria-label="Visor de obras Figuratesse">
+        <div class="figuratesse-viewer-header">
+            <span class="figuratesse-viewer-title">63 · FIGURATESSE</span>
+            <button type="button" id="figuratesse-viewer-close">Cerrar visor</button>
+        </div>
+        <div class="figuratesse-viewer-stage">
+            <button type="button" id="figuratesse-viewer-previous" aria-label="Obra anterior">←</button>
+            <figure>
+                <img id="figuratesse-viewer-image" src="" alt="">
+                <figcaption id="figuratesse-viewer-caption"></figcaption>
+            </figure>
+            <button type="button" id="figuratesse-viewer-next" aria-label="Obra siguiente">→</button>
+        </div>
+        <div class="figuratesse-viewer-footer">
+            <span>Detalle ampliado · Navega con las flechas</span>
+            <span>ESC para cerrar</span>
+        </div>
+    </dialog>
+
+    <section class="workshop-modal" id="workshop-modal" role="dialog" aria-modal="true"
+        aria-labelledby="workshop-modal-title" tabindex="-1" hidden>
+        <div class="workshop-dialog">
+            <h2 id="workshop-modal-title">Taller en montaje · Próximamente</h2>
+            <p id="workshop-modal-description"></p>
+            <button type="button" class="workshop-modal-back" id="workshop-modal-close">
+                ← Volver a las 4 Mesas
+            </button>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            const toggle = document.querySelector('.nav-toggle');
+            const nav = document.getElementById('main-nav');
+            if (!toggle || !nav) return;
+
+            toggle.addEventListener('click', function () {
+                const open = nav.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+
+            nav.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    nav.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+        })();
+
+        const pageContent = Array.from(document.body.children).filter(function (element) {
+            return element.matches('header, main, footer');
+        });
+        const studioView = document.getElementById('studio-view');
+        const studioToggle = document.getElementById('laboratorio-toggle');
+        const studioClose = document.getElementById('studio-close');
+        const visualStudioView = document.getElementById('visual-studio-view');
+        const visualStudioToggle = document.querySelector('.visual-studio-toggle');
+        const visualStudioClose = document.getElementById('visual-studio-close');
+        const workshopModal = document.getElementById('workshop-modal');
+        const workshopDescription = document.getElementById('workshop-modal-description');
+        const workshopClose = document.getElementById('workshop-modal-close');
+        const figuratesseViewer = document.getElementById('figuratesse-viewer');
+        const figuratesseViewerImage = document.getElementById('figuratesse-viewer-image');
+        const figuratesseViewerCaption = document.getElementById('figuratesse-viewer-caption');
+        const figuratesseViewerClose = document.getElementById('figuratesse-viewer-close');
+        const figuratesseViewerPrevious = document.getElementById('figuratesse-viewer-previous');
+        const figuratesseViewerNext = document.getElementById('figuratesse-viewer-next');
+        const figuratesseArtworks = Array.from(document.querySelectorAll('[data-figuratesse-image]'));
+        let currentFiguratesseArtwork = 0;
+        let lastWorkshopTrigger = null;
+
+        function setModalState(isOpen) {
+            document.body.classList.toggle('modal-open', isOpen);
+            pageContent.forEach(function (element) {
+                element.inert = isOpen;
+                if (isOpen) {
+                    element.setAttribute('aria-hidden', 'true');
+                } else {
+                    element.removeAttribute('aria-hidden');
+                }
+            });
+        }
+
+        function openStudio() {
+            visualStudioView.hidden = true;
+            visualStudioView.classList.remove('is-open');
+            workshopModal.hidden = true;
+            workshopModal.classList.remove('is-open');
+            studioView.hidden = false;
+            studioView.classList.add('is-open');
+            setModalState(true);
+            studioClose.focus();
+        }
+
+        function closeStudio() {
+            studioView.classList.remove('is-open');
+            studioView.hidden = true;
+            setModalState(false);
+            studioToggle.focus();
+        }
+
+        function openVisualStudio() {
+            studioView.hidden = true;
+            studioView.classList.remove('is-open');
+            workshopModal.hidden = true;
+            workshopModal.classList.remove('is-open');
+            visualStudioView.hidden = false;
+            visualStudioView.classList.add('is-open');
+            setModalState(true);
+            visualStudioClose.focus();
+        }
+
+        function closeVisualStudio() {
+            visualStudioView.classList.remove('is-open');
+            visualStudioView.hidden = true;
+            setModalState(false);
+            visualStudioToggle.focus();
+        }
+
+        studioToggle.addEventListener('click', openStudio);
+        studioClose.addEventListener('click', closeStudio);
+        visualStudioToggle.addEventListener('click', openVisualStudio);
+        visualStudioClose.addEventListener('click', closeVisualStudio);
+
+        function showFiguratesseArtwork(index) {
+            currentFiguratesseArtwork = (index + figuratesseArtworks.length) % figuratesseArtworks.length;
+            const button = figuratesseArtworks[currentFiguratesseArtwork];
+            const image = button.querySelector('img');
+            const caption = button.closest('figure').querySelector('figcaption');
+            figuratesseViewerImage.src = image.currentSrc || image.src;
+            figuratesseViewerImage.alt = image.alt;
+            figuratesseViewerCaption.textContent = caption.textContent.trim();
+        }
+
+        figuratesseArtworks.forEach(function (button, index) {
+            button.addEventListener('click', function () {
+                showFiguratesseArtwork(index);
+                figuratesseViewer.showModal();
+            });
+        });
+
+        figuratesseViewerClose.addEventListener('click', function () {
+            figuratesseViewer.close();
+        });
+
+        figuratesseViewerPrevious.addEventListener('click', function () {
+            showFiguratesseArtwork(currentFiguratesseArtwork - 1);
+        });
+
+        figuratesseViewerNext.addEventListener('click', function () {
+            showFiguratesseArtwork(currentFiguratesseArtwork + 1);
+        });
+
+        figuratesseViewer.addEventListener('click', function (event) {
+            if (event.target === figuratesseViewer) figuratesseViewer.close();
+        });
+
+        document.querySelectorAll('.workshop-toggle').forEach(function (button) {
+            button.addEventListener('click', function () {
+                lastWorkshopTrigger = button;
+                workshopDescription.textContent = button.dataset.title
+                    + ': este taller práctico está en montaje. Próximamente podrás explorar sus contenidos.';
+                workshopModal.hidden = false;
+                workshopModal.classList.add('is-open');
+                setModalState(true);
+                workshopClose.focus();
+            });
+        });
+
+        function closeWorkshopModal() {
+            workshopModal.classList.remove('is-open');
+            workshopModal.hidden = true;
+            setModalState(false);
+            if (lastWorkshopTrigger) lastWorkshopTrigger.focus();
+        }
+
+        workshopClose.addEventListener('click', closeWorkshopModal);
+        workshopModal.addEventListener('click', function (event) {
+            if (event.target === workshopModal) closeWorkshopModal();
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (figuratesseViewer.open) {
+                if (event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    showFiguratesseArtwork(currentFiguratesseArtwork - 1);
+                } else if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    showFiguratesseArtwork(currentFiguratesseArtwork + 1);
+                }
+                return;
+            }
+            if (event.key !== 'Escape') return;
+            if (!studioView.hidden) closeStudio();
+            else if (!visualStudioView.hidden) closeVisualStudio();
+            else if (!workshopModal.hidden) closeWorkshopModal();
+        });
+
+        function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text);
+            }
+
+            return Promise.resolve().then(function () {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                let copied;
+                try {
+                    copied = document.execCommand('copy');
+                } finally {
+                    textarea.remove();
+                }
+                if (!copied) throw new Error('El navegador no permitió copiar el texto.');
+            });
+        }
+
+        document.querySelectorAll('.copy-prompt').forEach(function (button) {
+            button.addEventListener('click', function () {
+                const card = button.closest('.listening-case');
+                const promptUnit = button.closest('.prompt-unit') || card;
+                const prompt = promptUnit.querySelector('.prompt-text');
+                const status = promptUnit.querySelector('.copy-status');
+                copyText(prompt.textContent.trim()).then(function () {
+                    status.textContent = 'Prompt copiado al portapapeles.';
+                }).catch(function () {
+                    status.textContent = 'No se pudo copiar. Selecciona y copia el prompt manualmente.';
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
