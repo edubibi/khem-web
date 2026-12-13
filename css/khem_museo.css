@@ -320,6 +320,18 @@ body {
     background: rgba(255, 255, 255, 0.05);
 }
 
+/* Botón Aula KHEM en el Hero */
+.btn-aula-gold {
+    border-color: var(--border-gold);
+    color: var(--accent-gold);
+}
+
+.btn-aula-gold:hover {
+    border-color: var(--accent-gold);
+    background: rgba(197, 160, 89, 0.08);
+    color: #fae19c;
+}
+
 /* --------------------------------------------------------------------------
    LAS CUATRO PUERTAS VISUALES
    -------------------------------------------------------------------------- */
