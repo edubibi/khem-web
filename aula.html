@@ -106,6 +106,10 @@
             letter-spacing: 0.12em;
         }
 
+        .aula-card-eyebrow {
+            color: #d4af37 !important;
+        }
+
         .aula-card-image {
             width: 100%;
             height: 250px;
@@ -361,6 +365,245 @@
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 1rem;
             margin-bottom: 3rem;
+        }
+
+        .editorial-slider {
+            overflow: hidden;
+            margin-bottom: 3rem;
+            background: #0d0e12;
+            border: 1px solid var(--border-gold);
+            border-radius: 8px;
+        }
+
+        .editorial-slider-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .editorial-slider-controls[hidden] {
+            display: none !important;
+        }
+
+        .editorial-slide-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .editorial-slider-controls button {
+            min-height: 42px;
+            padding: 0.6rem 0.85rem;
+            background: #10131a;
+            border: 1px solid rgba(197, 160, 89, 0.48);
+            border-radius: 5px;
+            color: var(--text-bone);
+            font: 600 0.76rem var(--font-mono);
+            cursor: pointer;
+            transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+        }
+
+        .editorial-slider-controls button:hover,
+        .editorial-slider-controls button:focus-visible,
+        .editorial-slider-controls button[aria-pressed="true"] {
+            background: rgba(197, 160, 89, 0.14);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .editorial-slider-viewport {
+            overflow: hidden;
+        }
+
+        .editorial-slider-track {
+            display: flex;
+            width: 400%;
+            transform: translateX(calc(var(--slide-index, 0) * -25%));
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .editorial-slide {
+            box-sizing: border-box;
+            flex: 0 0 25%;
+            min-width: 0;
+            padding: clamp(1rem, 3vw, 2rem);
+        }
+
+        .editorial-pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .editorial-pillar-card {
+            display: flex;
+            min-height: 100%;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 1.35rem;
+            background: linear-gradient(145deg, #121318, #0d0e12);
+            border: 1px solid var(--border-gold);
+            border-radius: 8px;
+            color: var(--text-bone);
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+        }
+
+        .editorial-pillar-card:hover,
+        .editorial-pillar-card:focus-visible {
+            transform: translateY(-3px);
+            background: rgba(197, 160, 89, 0.07);
+            border-color: var(--accent-gold);
+        }
+
+        .editorial-pillar-card h3 {
+            margin: 0 0 0.75rem;
+            color: var(--accent-gold);
+            font: 600 1rem/1.45 var(--font-serif);
+        }
+
+        .editorial-pillar-card p {
+            margin: 0 0 1.25rem;
+            color: #c8c8d0;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .editorial-pillar-action {
+            margin-top: auto;
+            color: var(--accent-gold);
+            font: 600 0.72rem var(--font-mono);
+            letter-spacing: 0.06em;
+        }
+
+        .editorial-lesson-kicker {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--accent-gold);
+            font: 0.72rem var(--font-mono);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .editorial-lesson > h3 {
+            margin: 0 0 1rem;
+            color: var(--text-pure);
+            font: 600 clamp(1.25rem, 2vw, 1.65rem)/1.3 var(--font-serif);
+        }
+
+        .editorial-lesson-intro {
+            margin: 0 0 1.25rem;
+            color: #c8c8d0;
+            line-height: 1.7;
+        }
+
+        .editorial-example,
+        .editorial-compare-card,
+        .editorial-rule,
+        .kdp-route-grid li {
+            padding: 1.1rem;
+            background: linear-gradient(145deg, #121318, #0d0e12);
+            border: 1px solid var(--border-gold);
+            border-radius: 7px;
+        }
+
+        .editorial-example h4,
+        .editorial-compare-card h4,
+        .editorial-rule h4,
+        .kdp-route-grid strong {
+            display: block;
+            margin: 0 0 0.6rem;
+            color: var(--accent-gold);
+            font: 600 0.9rem/1.45 var(--font-serif);
+        }
+
+        .editorial-outline-template {
+            overflow-wrap: anywhere;
+            margin: 0 0 1rem;
+            padding: 1rem;
+            background: #08090c;
+            border-left: 2px solid var(--accent-gold);
+            color: #d2d1d5;
+            font: 0.8rem/1.7 var(--font-mono);
+            white-space: pre-wrap;
+        }
+
+        .editorial-copy-button {
+            min-height: 44px;
+        }
+
+        .editorial-copy-status {
+            min-height: 1.4em;
+            margin: 0.65rem 0 0;
+            color: var(--accent-gold);
+            font-size: 0.82rem;
+        }
+
+        .editorial-compare-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .editorial-compare-card p,
+        .editorial-example p,
+        .editorial-rule p,
+        .kdp-route-grid p {
+            margin: 0;
+            color: #c8c8d0;
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        .editorial-compare-card mark {
+            padding: 0.05em 0.15em;
+            background: rgba(176, 76, 67, 0.25);
+            color: #ffd2cc;
+            text-decoration: underline wavy #d2786e;
+            text-underline-offset: 0.18em;
+        }
+
+        .editorial-rules-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        .editorial-rule h4 {
+            font-family: var(--font-mono);
+        }
+
+        .kdp-route-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.85rem;
+            margin: 0 0 1.25rem;
+            padding: 0;
+            list-style: none;
+        }
+
+        .kdp-route-grid li {
+            min-width: 0;
+        }
+
+        .kdp-route-grid .kdp-step-number {
+            display: block;
+            margin-bottom: 0.45rem;
+            color: var(--accent-gold);
+            font: 0.7rem var(--font-mono);
+            letter-spacing: 0.1em;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .editorial-slider-track {
+                transition-duration: 0.01ms;
+            }
         }
 
         .studio-pillar-card,
@@ -804,8 +1047,15 @@
 
             .three-pillar-grid,
             .book-process-grid,
+            .editorial-pillar-grid,
+            .editorial-compare-grid,
+            .kdp-route-grid,
             .ecosystem-node-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .editorial-rules-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .visual-method-grid,
@@ -882,7 +1132,7 @@
 
                 <div class="aula-grid" id="aula-grid">
                     <article class="aula-card sonido" id="mesa-01">
-                        <span class="khem-eyebrow">AULA 01 · EL SONIDO</span>
+                        <span class="khem-eyebrow aula-card-eyebrow">AULA 01 · EL SONIDO</span>
                         <img class="aula-card-image" src="assets/aulas/mesa_01_sonido.png"
                             alt="Mesa de Arquitectura Sonora y Dirección con IA">
                         <h2 class="card-title">Arquitectura Sonora con IA</h2>
@@ -894,7 +1144,7 @@
                     </article>
 
                     <article class="aula-card imagen" id="mesa-02">
-                        <span class="khem-eyebrow">AULA 02 · LA IMAGEN</span>
+                        <span class="khem-eyebrow aula-card-eyebrow">AULA 02 · LA IMAGEN</span>
                         <img class="aula-card-image" src="assets/aulas/mesa_02_imagen.png"
                             alt="Mesa de Lenguajes Pictóricos">
                         <h2 class="card-title">Lenguajes Pictóricos con IA</h2>
@@ -906,7 +1156,7 @@
                     </article>
 
                     <article class="aula-card palabra" id="mesa-03">
-                        <span class="khem-eyebrow">AULA 03 · LA PALABRA</span>
+                        <span class="khem-eyebrow aula-card-eyebrow">AULA 03 · LA PALABRA</span>
                         <img class="aula-card-image" src="assets/aulas/mesa_03_palabra.png"
                             alt="Mesa de Observación y Escritura">
                         <h2 class="card-title">Escritura y Edición con IA</h2>
@@ -918,7 +1168,7 @@
                     </article>
 
                     <article class="aula-card vanguardia" id="mesa-04">
-                        <span class="khem-eyebrow">AULA 04 · LA VANGUARDIA</span>
+                        <span class="khem-eyebrow aula-card-eyebrow">AULA 04 · LA VANGUARDIA</span>
                         <img class="aula-card-image" src="assets/aulas/mesa_04_vanguardia.png"
                             alt="Mesa de Arquitectura Digital">
                         <h2 class="card-title">Arquitectura Digital con IA</h2>
@@ -1472,69 +1722,162 @@ Solo violin as main lead instrument, warm tone, expressive phrasing, subtle slid
 
             <section aria-labelledby="word-pillars-heading">
                 <h2 class="studio-section-title" id="word-pillars-heading">Los 3 Pilares del Taller Editorial con IA</h2>
-                <div class="three-pillar-grid">
-                    <article class="studio-pillar-card">
-                        <h3>01. La Tesis y el Mapa son del Autor</h3>
-                        <p>
-                            La IA no tiene nada que decir por sí sola. Tú defines el tema, la estructura por capítulos,
-                            el conflicto y el punto de vista antes de escribir la primera línea.
-                        </p>
-                    </article>
-                    <article class="studio-pillar-card">
-                        <h3>02. Dirección de Voz y Filtro Anti-Cliché</h3>
-                        <p>
-                            Cómo pedir borradores a la IA sin aceptar su lenguaje genérico, podando sus repeticiones e
-                            imponiendo tu propio ritmo, humor y criterio.
-                        </p>
-                    </article>
-                    <article class="studio-pillar-card">
-                        <h3>03. Del Manuscrito a Amazon KDP</h3>
-                        <p>
-                            Uso de herramientas de IA para revisión editorial, diseño de cubiertas, maquetación y
-                            lanzamiento internacional de 13 libros en tapa blanda y digital sin intermediarios.
-                        </p>
-                    </article>
-                </div>
-            </section>
+                <div class="editorial-slider" id="editorial-slider">
+                    <div class="editorial-slider-controls" id="editorial-slider-controls" hidden>
+                        <button type="button" class="editorial-back-to-pillars" data-word-slide="0">
+                            ← Volver a los 3 pilares
+                        </button>
+                        <div class="editorial-slide-tabs" aria-label="Navegar por las lecciones">
+                            <button type="button" class="editorial-slide-tab" data-word-slide="1"
+                                aria-pressed="false">01 · Escaleta</button>
+                            <button type="button" class="editorial-slide-tab" data-word-slide="2"
+                                aria-pressed="false">02 · Bisturí IA</button>
+                            <button type="button" class="editorial-slide-tab" data-word-slide="3"
+                                aria-pressed="false">03 · Amazon KDP</button>
+                        </div>
+                    </div>
 
-            <section aria-labelledby="book-process-heading">
-                <h2 class="studio-section-title" id="book-process-heading">
-                    Anatomía de una Página (Del Prompt al Libro Real)
-                </h2>
-                <p class="studio-process-intro">
-                    Proceso aplicado en obras como <i>La IA No Tiene Edad</i> y <i>Método de Dirección Creativa</i>.
-                </p>
-                <div class="book-process-grid">
-                    <article class="book-process-step">
-                        <span class="process-step">Paso 1</span>
-                        <h3>La Instrucción del Autor (El Prompt Editorial)</h3>
-                        <p>
-                            Marca el terreno antes de pedir texto: tema, propósito del capítulo, lector, tono, punto de
-                            vista y límites. Incluye la estructura y concreta qué debe evitar la IA; el autor fija el
-                            encargo y conserva la dirección.
-                        </p>
-                    </article>
-                    <article class="book-process-step">
-                        <span class="process-step">Paso 2</span>
-                        <h3>El Borrador Crudo vs. El Criterio Humano</h3>
-                        <p>
-                            La IA acelera el primer borrador; el autor comprueba datos y continuidad, elimina clichés y
-                            repeticiones, y corrige ritmo, humor y voz. El borrador no se publica sin esa revisión y
-                            reescritura humana.
-                        </p>
-                    </article>
-                    <article class="book-process-step">
-                        <span class="process-step">Paso 3</span>
-                        <h3>La Obra Publicada</h3>
-                        <p>
-                            Tras la edición, prepara cubierta, maquetación y archivos para tapa blanda y digital; completa
-                            los datos del libro y publica en Amazon KDP. Explora los 13 títulos publicados en el
-                            Expositor.
-                        </p>
-                    </article>
-                </div>
-                <div class="studio-cta-row">
-                    <a href="index.html#casa-palabra">Abrir Expositor de los 13 libros publicados ↗</a>
+                    <div class="editorial-slider-viewport">
+                        <div class="editorial-slider-track" id="editorial-slider-track" style="--slide-index: 0">
+                            <div class="editorial-slide" id="editorial-pillars-slide" aria-label="Los tres pilares">
+                                <div class="editorial-pillar-grid">
+                                    <button type="button" class="editorial-pillar-card" data-word-slide="1">
+                                        <h3>01. La Tesis y el Mapa son del Autor</h3>
+                                        <p>
+                                            Define tema, estructura, conflicto y punto de vista antes de pedirle a la IA
+                                            que redacte.
+                                        </p>
+                                        <span class="editorial-pillar-action">Entrar en la lección ➔</span>
+                                    </button>
+                                    <button type="button" class="editorial-pillar-card" data-word-slide="2">
+                                        <h3>02. Dirección de Voz y Filtro Anti-Cliché</h3>
+                                        <p>
+                                            Convierte un borrador genérico en texto propio mediante cortes, ritmo,
+                                            humor y criterio.
+                                        </p>
+                                        <span class="editorial-pillar-action">Entrar en la lección ➔</span>
+                                    </button>
+                                    <button type="button" class="editorial-pillar-card" data-word-slide="3">
+                                        <h3>03. Del Manuscrito a Amazon KDP</h3>
+                                        <p>
+                                            Lleva un manuscrito editado a la publicación impresa y digital, desde la
+                                            prueba física hasta el lanzamiento.
+                                        </p>
+                                        <span class="editorial-pillar-action">Entrar en la lección ➔</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <section class="editorial-slide editorial-lesson" id="editorial-lesson-1"
+                                aria-labelledby="editorial-lesson-1-heading" aria-hidden="true" inert>
+                                <span class="editorial-lesson-kicker">Lección 01 · La Escaleta Maestra</span>
+                                <h3 id="editorial-lesson-1-heading" tabindex="-1">Arma el mapa antes de abrir la IA</h3>
+                                <p class="editorial-lesson-intro">
+                                    Una escaleta útil fija tres decisiones del autor: la tesis que quiere defender, la
+                                    pregunta central que hará avanzar el libro y el límite narrativo que la IA no debe
+                                    cruzar.
+                                </p>
+                                <div class="editorial-example">
+                                    <h4>Ejemplo de trabajo · <i>La IA No Tiene Edad</i></h4>
+                                    <pre class="editorial-outline-template" id="editorial-outline-template">TESIS: La edad no determina la capacidad de aprender y dirigir herramientas de inteligencia artificial.
+PREGUNTA CENTRAL: ¿Qué cambia cuando una persona con experiencia decide aprender a trabajar con IA sin renunciar a su criterio?
+LÍMITE NARRATIVO: Usar situaciones concretas y verificables; no presentar la tecnología como solución mágica ni inventar experiencias personales.
+MAPA DE CAPÍTULO: 1) situación real, 2) problema o pregunta, 3) decisión del autor, 4) aprendizaje y conclusión.</pre>
+                                    <button type="button" class="btn-khem-primary editorial-copy-button"
+                                        id="copy-outline-template">📋 Copiar plantilla de escaleta</button>
+                                    <p class="editorial-copy-status" id="outline-copy-status" aria-live="polite"></p>
+                                </div>
+                            </section>
+
+                            <section class="editorial-slide editorial-lesson" id="editorial-lesson-2"
+                                aria-labelledby="editorial-lesson-2-heading" aria-hidden="true" inert>
+                                <span class="editorial-lesson-kicker">Lección 02 · El Bisturí del Autor</span>
+                                <h3 id="editorial-lesson-2-heading" tabindex="-1">Antes vs. Después: dirigir la voz</h3>
+                                <p class="editorial-lesson-intro">
+                                    Ejemplo didáctico creado para el taller —no es una cita de una obra publicada—.
+                                    Compara la prosa automática con una versión concreta, editada y con punto de vista.
+                                </p>
+                                <div class="editorial-compare-grid">
+                                    <article class="editorial-compare-card">
+                                        <h4>Texto genérico de IA · clichés marcados</h4>
+                                        <p>
+                                            <mark>En un mundo en constante cambio</mark>, la inteligencia artificial
+                                            abre <mark>un abanico de posibilidades</mark>. <mark>Es importante destacar
+                                            que</mark> cada persona puede aprender a utilizarla. <mark>Al final del
+                                            día</mark>, todo depende de dar el primer paso.
+                                        </p>
+                                    </article>
+                                    <article class="editorial-compare-card">
+                                        <h4>Versión dirigida por el autor</h4>
+                                        <p>
+                                            La edad no decide quién puede aprender una herramienta nueva. Abrí el
+                                            editor de IA con una pregunta concreta; no buscaba que pensara por mí, sino
+                                            que aceptara mis instrucciones y mis tachaduras.
+                                        </p>
+                                    </article>
+                                </div>
+                                <h4 class="editorial-lesson-kicker">Las cuatro reglas para podar a la IA</h4>
+                                <div class="editorial-rules-grid">
+                                    <article class="editorial-rule">
+                                        <h4>01 · Concreta</h4>
+                                        <p>Cambia frases universales por hechos, objetos y decisiones observables.</p>
+                                    </article>
+                                    <article class="editorial-rule">
+                                        <h4>02 · Recorta</h4>
+                                        <p>Elimina repeticiones, introducciones vacías y moralejas redundantes.</p>
+                                    </article>
+                                    <article class="editorial-rule">
+                                        <h4>03 · Marca el ritmo</h4>
+                                        <p>Alterna frases breves y largas; lee en voz alta y ajusta la cadencia.</p>
+                                    </article>
+                                    <article class="editorial-rule">
+                                        <h4>04 · Recupera tu voz</h4>
+                                        <p>Añade criterio, humor y límites propios; comprueba datos antes de publicar.</p>
+                                    </article>
+                                </div>
+                            </section>
+
+                            <section class="editorial-slide editorial-lesson" id="editorial-lesson-3"
+                                aria-labelledby="editorial-lesson-3-heading" aria-hidden="true" inert>
+                                <span class="editorial-lesson-kicker">Lección 03 · Hoja de Ruta Amazon KDP</span>
+                                <h3 id="editorial-lesson-3-heading" tabindex="-1">Del manuscrito editado al lector</h3>
+                                <p class="editorial-lesson-intro">
+                                    Una ruta de edición independiente para preparar formatos impreso y digital y
+                                    publicar el libro en los mercados disponibles de Amazon KDP.
+                                </p>
+                                <ol class="kdp-route-grid">
+                                    <li>
+                                        <span class="kdp-step-number">PASO 01</span>
+                                        <strong>Edición y maquetación</strong>
+                                        <p>Cierra corrección, estilos, paginación y archivos para ebook y tapa blanda.</p>
+                                    </li>
+                                    <li>
+                                        <span class="kdp-step-number">PASO 02</span>
+                                        <strong>Cubierta con IA, revisada</strong>
+                                        <p>Explora conceptos visuales y revisa legibilidad, derechos y especificaciones.</p>
+                                    </li>
+                                    <li>
+                                        <span class="kdp-step-number">PASO 03</span>
+                                        <strong>Prueba física</strong>
+                                        <p>Solicita una copia de prueba y corrige márgenes, color, papel y erratas.</p>
+                                    </li>
+                                    <li>
+                                        <span class="kdp-step-number">PASO 04</span>
+                                        <strong>Metadatos</strong>
+                                        <p>Prepara título, descripción, categorías, palabras clave, precio e ISBN.</p>
+                                    </li>
+                                    <li>
+                                        <span class="kdp-step-number">PASO 05</span>
+                                        <strong>Lanzamiento mundial</strong>
+                                        <p>Revisa la ficha final, publica y comprueba la disponibilidad en cada mercado.</p>
+                                    </li>
+                                </ol>
+                                <div class="studio-cta-row">
+                                    <a href="index.html#casa-palabra">Abrir Expositor de los 13 libros publicados ↗</a>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
                 </div>
             </section>
         </div>
@@ -1654,6 +1997,18 @@ Solo violin as main lead instrument, warm tone, expressive phrasing, subtle slid
         const wordStudioView = document.getElementById('word-studio-view');
         const wordStudioToggle = document.getElementById('word-studio-toggle');
         const wordStudioClose = document.getElementById('word-studio-close');
+        const editorialSliderTrack = document.getElementById('editorial-slider-track');
+        const editorialSliderControls = document.getElementById('editorial-slider-controls');
+        const editorialSlides = Array.from(editorialSliderTrack.children);
+        const editorialSlideButtons = Array.from(
+            document.querySelectorAll('#editorial-slider [data-word-slide]')
+        );
+        const editorialSlideTabs = Array.from(
+            document.querySelectorAll('#editorial-slider .editorial-slide-tab')
+        );
+        const outlineTemplate = document.getElementById('editorial-outline-template');
+        const outlineCopyButton = document.getElementById('copy-outline-template');
+        const outlineCopyStatus = document.getElementById('outline-copy-status');
         const frontierStudioView = document.getElementById('frontier-studio-view');
         const frontierStudioToggle = document.getElementById('frontier-studio-toggle');
         const frontierStudioClose = document.getElementById('frontier-studio-close');
@@ -1667,6 +2022,33 @@ Solo violin as main lead instrument, warm tone, expressive phrasing, subtle slid
         const studioViews = [studioView, visualStudioView, wordStudioView, frontierStudioView];
         let currentFiguratesseArtwork = 0;
         let activeStudioTrigger = null;
+
+        function showEditorialSlide(index) {
+            editorialSliderTrack.style.setProperty('--slide-index', String(index));
+            editorialSliderControls.hidden = index === 0;
+            editorialSlides.forEach(function (slide, slideIndex) {
+                const isActive = slideIndex === index;
+                slide.inert = !isActive;
+                slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+            });
+            editorialSlideTabs.forEach(function (tab) {
+                tab.setAttribute('aria-pressed', Number(tab.dataset.wordSlide) === index ? 'true' : 'false');
+            });
+        }
+
+        showEditorialSlide(0);
+
+        editorialSlideButtons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                const slideIndex = Number(button.dataset.wordSlide);
+                showEditorialSlide(slideIndex);
+                if (button.classList.contains('editorial-pillar-card')) {
+                    editorialSlides[slideIndex].querySelector('h3').focus();
+                } else if (button.classList.contains('editorial-back-to-pillars')) {
+                    editorialSlides[0].querySelector('.editorial-pillar-card').focus();
+                }
+            });
+        });
 
         function setModalState(isOpen) {
             document.body.classList.toggle('modal-open', isOpen);
@@ -1798,6 +2180,14 @@ Solo violin as main lead instrument, warm tone, expressive phrasing, subtle slid
                 if (!copied) throw new Error('El navegador no permitió copiar el texto.');
             });
         }
+
+        outlineCopyButton.addEventListener('click', function () {
+            copyText(outlineTemplate.textContent.trim()).then(function () {
+                outlineCopyStatus.textContent = 'Plantilla copiada al portapapeles.';
+            }).catch(function () {
+                outlineCopyStatus.textContent = 'No se pudo copiar. Selecciona y copia la plantilla manualmente.';
+            });
+        });
 
         document.querySelectorAll('.copy-prompt').forEach(function (button) {
             button.addEventListener('click', function () {
