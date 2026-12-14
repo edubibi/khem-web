@@ -423,15 +423,17 @@
         .editorial-slider-track {
             display: flex;
             align-items: flex-start;
-            width: 400%;
-            transform: translateX(calc(var(--slide-index, 0) * -25%));
+            width: 100%;
+            transform: translateX(0);
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .editorial-slide {
             box-sizing: border-box;
-            flex: 0 0 25%;
-            min-width: 0;
+            flex: 0 0 100%;
+            flex-shrink: 0;
+            width: 100%;
+            min-width: 100%;
             padding: clamp(1rem, 3vw, 2rem);
         }
 
@@ -1751,7 +1753,7 @@ Solo violin as main lead instrument, warm tone, expressive phrasing, subtle slid
                     </div>
 
                     <div class="editorial-slider-viewport">
-                        <div class="editorial-slider-track" id="editorial-slider-track" style="--slide-index: 0">
+                        <div class="editorial-slider-track" id="editorial-slider-track">
                             <div class="editorial-slide" id="editorial-pillars-slide" aria-label="Los tres pilares">
                                 <div class="editorial-pillar-grid">
                                     <button type="button" class="editorial-pillar-card" data-word-slide="1">
@@ -2067,7 +2069,7 @@ MAPA DE CAPÍTULO: 1) situación real, 2) problema o pregunta, 3) decisión del 
 
         function showEditorialSlide(index) {
             activeEditorialSlide = index;
-            editorialSliderTrack.style.setProperty('--slide-index', String(index));
+            editorialSliderTrack.style.transform = 'translateX(-' + (index * 100) + '%)';
             editorialSliderControls.hidden = index === 0;
             editorialSlides.forEach(function (slide, slideIndex) {
                 const isActive = slideIndex === index;
