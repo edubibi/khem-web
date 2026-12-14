@@ -409,7 +409,8 @@
 
         .editorial-slider-controls button:hover,
         .editorial-slider-controls button:focus-visible,
-        .editorial-slider-controls button[aria-pressed="true"] {
+        .editorial-slider-controls button[aria-pressed="true"],
+        .editorial-slider-controls button.is-active {
             background: rgba(197, 160, 89, 0.14);
             border-color: var(--accent-gold);
             color: var(--accent-gold);
@@ -421,6 +422,7 @@
 
         .editorial-slider-track {
             display: flex;
+            align-items: flex-start;
             width: 400%;
             transform: translateX(calc(var(--slide-index, 0) * -25%));
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -590,6 +592,17 @@
 
         .kdp-route-grid li {
             min-width: 0;
+        }
+
+        .studio-cta-row .kdp-exhibitor-link {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: #08090c;
+        }
+
+        .studio-cta-row .kdp-exhibitor-link:hover {
+            background: transparent;
+            color: var(--accent-gold);
         }
 
         .kdp-route-grid .kdp-step-number {
@@ -1839,41 +1852,61 @@ MAPA DE CAPÍTULO: 1) situación real, 2) problema o pregunta, 3) decisión del 
 
                             <section class="editorial-slide editorial-lesson" id="editorial-lesson-3"
                                 aria-labelledby="editorial-lesson-3-heading" aria-hidden="true" inert>
-                                <span class="editorial-lesson-kicker">Lección 03 · Hoja de Ruta Amazon KDP</span>
-                                <h3 id="editorial-lesson-3-heading" tabindex="-1">Del manuscrito editado al lector</h3>
+                                <span class="editorial-lesson-kicker">Hoja de Ruta · Cinco pasos técnicos de producción</span>
+                                <h3 id="editorial-lesson-3-heading" tabindex="-1">LECCIÓN 03 · DEL MANUSCRITO A AMAZON KDP</h3>
                                 <p class="editorial-lesson-intro">
-                                    Una ruta de edición independiente para preparar formatos impreso y digital y
-                                    publicar el libro en los mercados disponibles de Amazon KDP.
+                                    Cómo convertir un texto revisado en un libro físico y digital distribuido en todo el
+                                    mundo sin intermediarios.
                                 </p>
                                 <ol class="kdp-route-grid">
                                     <li>
                                         <span class="kdp-step-number">PASO 01</span>
-                                        <strong>Edición y maquetación</strong>
-                                        <p>Cierra corrección, estilos, paginación y archivos para ebook y tapa blanda.</p>
+                                        <strong>01. Maquetación Interior</strong>
+                                        <p>
+                                            Ajusta márgenes y tipografía legible, ordena los saltos de capítulo y exporta
+                                            un PDF limpio para tapa blanda y un EPUB fluido para Kindle.
+                                        </p>
                                     </li>
                                     <li>
                                         <span class="kdp-step-number">PASO 02</span>
-                                        <strong>Cubierta con IA, revisada</strong>
-                                        <p>Explora conceptos visuales y revisa legibilidad, derechos y especificaciones.</p>
+                                        <strong>02. Cubierta Completa con IA</strong>
+                                        <p>
+                                            Diseña la cubierta a 300 ppp. Calcula el ancho del lomo con la plantilla
+                                            correspondiente al formato, papel y número de páginas; compón la
+                                            contraportada con sinopsis y espacio para el código de barras.
+                                        </p>
                                     </li>
                                     <li>
                                         <span class="kdp-step-number">PASO 03</span>
-                                        <strong>Prueba física</strong>
-                                        <p>Solicita una copia de prueba y corrige márgenes, color, papel y erratas.</p>
+                                        <strong>03. Metadatos y Categorías</strong>
+                                        <p>
+                                            Elige palabras clave relevantes para el libro, categorías adecuadas de Amazon
+                                            y redacta una descripción persuasiva con voz propia, no como una plantilla
+                                            automática.
+                                        </p>
                                     </li>
                                     <li>
                                         <span class="kdp-step-number">PASO 04</span>
-                                        <strong>Metadatos</strong>
-                                        <p>Prepara título, descripción, categorías, palabras clave, precio e ISBN.</p>
+                                        <strong>04. Prueba de Impresión Física</strong>
+                                        <p>
+                                            Revisa el ejemplar de prueba en papel antes de aprobar la venta pública:
+                                            comprueba tintas, cortes, márgenes y posibles erratas.
+                                        </p>
                                     </li>
                                     <li>
                                         <span class="kdp-step-number">PASO 05</span>
-                                        <strong>Lanzamiento mundial</strong>
-                                        <p>Revisa la ficha final, publica y comprueba la disponibilidad en cada mercado.</p>
+                                        <strong>05. Publicación Global y Control</strong>
+                                        <p>
+                                            Programa el lanzamiento simultáneo en las tiendas internacionales
+                                            disponibles para el libro. Revisa las opciones de regalías y conserva el
+                                            control de tus derechos y archivos según la modalidad elegida.
+                                        </p>
                                     </li>
                                 </ol>
                                 <div class="studio-cta-row">
-                                    <a href="index.html#casa-palabra">Abrir Expositor de los 13 libros publicados ↗</a>
+                                    <a class="kdp-exhibitor-link" href="index.html#casa-palabra">
+                                        Abrir Expositor de los 13 libros publicados ↗
+                                    </a>
                                 </div>
                             </section>
                         </div>
@@ -1998,6 +2031,7 @@ MAPA DE CAPÍTULO: 1) situación real, 2) problema o pregunta, 3) decisión del 
         const wordStudioToggle = document.getElementById('word-studio-toggle');
         const wordStudioClose = document.getElementById('word-studio-close');
         const editorialSliderTrack = document.getElementById('editorial-slider-track');
+        const editorialSliderViewport = document.querySelector('.editorial-slider-viewport');
         const editorialSliderControls = document.getElementById('editorial-slider-controls');
         const editorialSlides = Array.from(editorialSliderTrack.children);
         const editorialSlideButtons = Array.from(
@@ -2022,8 +2056,17 @@ MAPA DE CAPÍTULO: 1) situación real, 2) problema o pregunta, 3) decisión del 
         const studioViews = [studioView, visualStudioView, wordStudioView, frontierStudioView];
         let currentFiguratesseArtwork = 0;
         let activeStudioTrigger = null;
+        let activeEditorialSlide = 0;
+
+        function updateEditorialSliderHeight() {
+            if (wordStudioView.hidden) return;
+            const activeSlide = editorialSlides[activeEditorialSlide];
+            const slideHeight = Math.max(activeSlide.scrollHeight, activeSlide.offsetHeight);
+            editorialSliderViewport.style.height = slideHeight + 'px';
+        }
 
         function showEditorialSlide(index) {
+            activeEditorialSlide = index;
             editorialSliderTrack.style.setProperty('--slide-index', String(index));
             editorialSliderControls.hidden = index === 0;
             editorialSlides.forEach(function (slide, slideIndex) {
@@ -2032,11 +2075,22 @@ MAPA DE CAPÍTULO: 1) situación real, 2) problema o pregunta, 3) decisión del 
                 slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
             });
             editorialSlideTabs.forEach(function (tab) {
-                tab.setAttribute('aria-pressed', Number(tab.dataset.wordSlide) === index ? 'true' : 'false');
+                const isActive = Number(tab.dataset.wordSlide) === index;
+                tab.classList.toggle('is-active', isActive);
+                tab.setAttribute('aria-pressed', isActive ? 'true' : 'false');
             });
+            requestAnimationFrame(updateEditorialSliderHeight);
         }
 
         showEditorialSlide(0);
+
+        if ('ResizeObserver' in window) {
+            const editorialSlideResizeObserver = new ResizeObserver(updateEditorialSliderHeight);
+            editorialSlides.forEach(function (slide) {
+                editorialSlideResizeObserver.observe(slide);
+            });
+        }
+        window.addEventListener('resize', updateEditorialSliderHeight);
 
         editorialSlideButtons.forEach(function (button) {
             button.addEventListener('click', function () {
@@ -2071,6 +2125,7 @@ MAPA DE CAPÍTULO: 1) situación real, 2) problema o pregunta, 3) decisión del 
             view.classList.add('is-open');
             activeStudioTrigger = trigger;
             setModalState(true);
+            if (view === wordStudioView) requestAnimationFrame(updateEditorialSliderHeight);
             closeButton.focus();
         }
 
