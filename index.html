@@ -637,6 +637,56 @@
             padding: 2.5rem 1rem;
         }
 
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 1.4rem;
+            left: 50%;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.2rem;
+            color: #d4af37;
+            text-decoration: none;
+            transform: translateX(-50%);
+            animation: hero-scroll-float 2.8s ease-in-out infinite;
+        }
+
+        .hero-scroll-label {
+            font: 300 0.62rem var(--font-body);
+            letter-spacing: 0.24em;
+        }
+
+        .hero-scroll-indicator svg {
+            display: block;
+            width: 32px;
+            height: 32px;
+            stroke: #d4af37;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 2;
+        }
+
+        .hero-scroll-indicator:focus-visible {
+            outline: 1px solid #d4af37;
+            outline-offset: 5px;
+        }
+
+        @keyframes hero-scroll-float {
+            0%, 100% {
+                transform: translate(-50%, 0);
+            }
+            50% {
+                transform: translate(-50%, 6px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-scroll-indicator {
+                animation: none;
+            }
+        }
+
         @media (max-width: 1024px) {
             .shelf-books {
                 grid-template-columns: repeat(2, 1fr);
@@ -715,6 +765,12 @@
             <div class="hero-clem-primary">DONDE EL ARTE COBRA SENTIDO</div>
             <div class="hero-clem-secondary">y donde los Sentidos se convierten en Arte</div>
         </div>
+        <a class="hero-scroll-indicator" href="#aula-khem" aria-label="Descubrir Aula KHEM">
+            <span class="hero-scroll-label">DESCUBRIR</span>
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M7 7l9 9 9-9M7 15l9 9 9-9"></path>
+            </svg>
+        </a>
     </section>
 
     <!-- 3. AULA KHEM · ESCUELA VIVA (banner compacto) -->
