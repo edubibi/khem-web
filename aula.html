@@ -353,7 +353,7 @@
         }
 
         .studio-pillar-card,
-        .author-exercise,
+        .book-process-step,
         .ecosystem-map {
             padding: 1.35rem;
             background: linear-gradient(145deg, #121318, #0d0e12);
@@ -362,32 +362,39 @@
         }
 
         .studio-pillar-card h3,
-        .author-exercise h3 {
+        .book-process-step h3 {
             margin-bottom: 0.75rem;
             color: var(--accent-gold);
             font: 600 1rem/1.45 var(--font-serif);
         }
 
         .studio-pillar-card p,
-        .author-exercise p {
+        .book-process-step p {
             margin: 0;
             color: #c8c8d0;
             font-size: 0.9rem;
             line-height: 1.7;
         }
 
-        .author-exercise-grid {
+        .book-process-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 1rem;
             margin-bottom: 1.5rem;
         }
 
-        .author-exercise {
+        .studio-process-intro {
+            max-width: 860px;
+            margin: -0.35rem 0 1.25rem;
+            color: #bfc0c8;
+            line-height: 1.65;
+        }
+
+        .book-process-step {
             border-top: 2px solid rgba(197, 160, 89, 0.72);
         }
 
-        .author-exercise .exercise-step {
+        .book-process-step .process-step {
             display: block;
             margin-bottom: 0.7rem;
             color: var(--accent-gold);
@@ -735,7 +742,7 @@
             }
 
             .three-pillar-grid,
-            .author-exercise-grid {
+            .book-process-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
@@ -785,7 +792,7 @@
             }
 
             .three-pillar-grid,
-            .author-exercise-grid,
+            .book-process-grid,
             .ecosystem-node-grid {
                 grid-template-columns: 1fr;
             }
@@ -1441,75 +1448,78 @@ Solo violin as main lead instrument, warm tone, expressive phrasing, subtle slid
         <div class="studio-content">
             <header class="studio-header">
                 <span class="studio-eyebrow">Sala 03 · La Palabra</span>
-                <h1 id="word-studio-heading">AULA 03 · OBSERVACIÓN, PENSAMIENTO CRÍTICO Y EDICIÓN</h1>
+                <h1 id="word-studio-heading">AULA 03 · ESCRITURA Y EDICIÓN DIRIGIENDO LA IA</h1>
                 <p>
-                    Un taller para escribir con atención, pensar con autonomía frente a la IA y llevar una obra desde
-                    el manuscrito hasta su publicación, preservando la voz y el criterio de quien firma.
+                    Cómo convertir una idea propia en un libro real trabajando mano a mano con Inteligencia Artificial:
+                    de la estructura narrativa a la publicación de 13 obras en Amazon KDP.
                 </p>
             </header>
 
             <section aria-labelledby="word-pillars-heading">
-                <h2 class="studio-section-title" id="word-pillars-heading">Los 3 Pilares de La Palabra</h2>
+                <h2 class="studio-section-title" id="word-pillars-heading">Los 3 Pilares del Taller Editorial con IA</h2>
                 <div class="three-pillar-grid">
                     <article class="studio-pillar-card">
-                        <h3>01. Observación y Calma</h3>
+                        <h3>01. La Tesis y el Mapa son del Autor</h3>
                         <p>
-                            Antes de interpretar, atender a lo que sucede: separar el detalle observado de la conclusión,
-                            bajar el ritmo y dejar que una imagen o una frase revele su peso sin forzarla.
+                            La IA no tiene nada que decir por sí sola. Tú defines el tema, la estructura por capítulos,
+                            el conflicto y el punto de vista antes de escribir la primera línea.
                         </p>
                     </article>
                     <article class="studio-pillar-card">
-                        <h3>02. Pensamiento Crítico frente a la IA</h3>
+                        <h3>02. Dirección de Voz y Filtro Anti-Cliché</h3>
                         <p>
-                            Usar la respuesta automática como material de contraste, no como autoridad. Comprobar
-                            afirmaciones, detectar lugares comunes y decidir qué ideas merecen permanecer con una voz
-                            propia.
+                            Cómo pedir borradores a la IA sin aceptar su lenguaje genérico, podando sus repeticiones e
+                            imponiendo tu propio ritmo, humor y criterio.
                         </p>
                     </article>
                     <article class="studio-pillar-card">
-                        <h3>03. Soberanía Editorial en Amazon KDP</h3>
+                        <h3>03. Del Manuscrito a Amazon KDP</h3>
                         <p>
-                            Conservar el control del manuscrito, la edición, los metadatos y la publicación
-                            independiente. Las 13 obras publicadas son un recorrido editorial, no una plantilla que
-                            sustituya el juicio autoral.
+                            Uso de herramientas de IA para revisión editorial, diseño de cubiertas, maquetación y
+                            lanzamiento internacional de 13 libros en tapa blanda y digital sin intermediarios.
                         </p>
                     </article>
                 </div>
             </section>
 
-            <section aria-labelledby="author-exercises-heading">
-                <h2 class="studio-section-title" id="author-exercises-heading">Tres Ejercicios de Criterio Autoral</h2>
-                <div class="author-exercise-grid">
-                    <article class="author-exercise">
-                        <span class="exercise-step">Práctica 01 · Mirar</span>
-                        <h3>Describir antes de explicar</h3>
+            <section aria-labelledby="book-process-heading">
+                <h2 class="studio-section-title" id="book-process-heading">
+                    Anatomía de una Página (Del Prompt al Libro Real)
+                </h2>
+                <p class="studio-process-intro">
+                    Proceso aplicado en obras como <i>La IA No Tiene Edad</i> y <i>Método de Dirección Creativa</i>.
+                </p>
+                <div class="book-process-grid">
+                    <article class="book-process-step">
+                        <span class="process-step">Paso 1</span>
+                        <h3>La Instrucción del Autor (El Prompt Editorial)</h3>
                         <p>
-                            Elige una escena cotidiana y escribe cinco líneas con detalles verificables de luz, gesto,
-                            sonido o materia. Subraya después las interpretaciones: ¿cuáles nacen de la observación y
-                            cuáles se adelantaron a ella?
+                            Marca el terreno antes de pedir texto: tema, propósito del capítulo, lector, tono, punto de
+                            vista y límites. Incluye la estructura y concreta qué debe evitar la IA; el autor fija el
+                            encargo y conserva la dirección.
                         </p>
                     </article>
-                    <article class="author-exercise">
-                        <span class="exercise-step">Práctica 02 · Contrastar</span>
-                        <h3>Discutir una sugerencia de IA</h3>
+                    <article class="book-process-step">
+                        <span class="process-step">Paso 2</span>
+                        <h3>El Borrador Crudo vs. El Criterio Humano</h3>
                         <p>
-                            Pide tres alternativas para un párrafo propio. Marca en cada una un cliché, una afirmación
-                            que debas verificar y una decisión que no aceptarías. Reescribe la versión final con tu
-                            cadencia y explica qué conservaste o descartaste.
+                            La IA acelera el primer borrador; el autor comprueba datos y continuidad, elimina clichés y
+                            repeticiones, y corrige ritmo, humor y voz. El borrador no se publica sin esa revisión y
+                            reescritura humana.
                         </p>
                     </article>
-                    <article class="author-exercise">
-                        <span class="exercise-step">Práctica 03 · Editar</span>
-                        <h3>Cortar sin borrar la voz</h3>
+                    <article class="book-process-step">
+                        <span class="process-step">Paso 3</span>
+                        <h3>La Obra Publicada</h3>
                         <p>
-                            Lee en voz alta una página, elimina una repetición y una frase que sobreexplique. Comprueba
-                            nombres, citas y datos; luego decide qué dejar fuera para que el texto conserve tensión,
-                            claridad y respiración.
+                            Tras la edición, prepara cubierta, maquetación y archivos para tapa blanda y digital; completa
+                            los datos del libro y publica en Amazon KDP. Explora los 13 títulos publicados en el
+                            Expositor.
                         </p>
                     </article>
                 </div>
                 <div class="studio-cta-row">
-                    <a href="index.html#casa-palabra">Abrir Expositor · 13 obras publicadas ↗</a>
+                    <a href="index.html#casa-palabra">Abrir Expositor de los 13 libros publicados ↗</a>
                 </div>
             </section>
         </div>
